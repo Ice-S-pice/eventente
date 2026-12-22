@@ -197,18 +197,45 @@ button { background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
 .contact__infos a:hover { color: var(--jaune); }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9375rem 0.75rem; font-size: 0.9375rem; }
 form > * { grid-column: 1 / -1; min-width: 0; }
-form > .moitie { grid-column: span 1; }
+@media (min-width: 30rem) { form > .moitie { grid-column: span 1; } }
 fieldset { margin: 0; padding: 0; border: 0; }
 legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font-weight: 600; line-height: 1.3; }
-.besoins { display: flex; flex-wrap: wrap; gap: 6px; }
-.besoins label { position: relative; }
-.besoins input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.besoins span { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 0.875rem; border: 1px solid var(--sapin-bord); border-radius: 3px; background: var(--sapin); font-weight: 700; }
-.besoins input:hover + span { border-color: #fff; }
-.besoins input:checked + span { border-color: var(--jaune); background: var(--jaune); color: var(--encre); }
-.besoins input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.choix label { position: relative; }
+.choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choix span { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 0.875rem; border: 1px solid var(--sapin-bord); border-radius: 3px; background: var(--sapin); font-weight: 700; }
+.choix input:hover + span { border-color: #fff; }
+.choix input:checked + span { border-color: var(--jaune); background: var(--jaune); color: var(--encre); }
+.choix input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
 .champ input, .champ textarea { display: block; width: 100%; min-height: 44px; padding: 0.5rem 0.75rem; border: 0; border-radius: 3px; background: #fff; color: var(--encre); font-size: 1rem; }
 .champ textarea { min-height: 5rem; resize: vertical; }
+/* Date et lieu : une seule case en deux parties. Toucher la partie date, n'importe où, ouvre le calendrier. */
+.date-lieu { display: grid; border-radius: 3px; background: #fff; color: var(--encre); }
+.date-lieu label { display: flex; align-items: center; min-width: 0; padding-left: 0.75rem; }
+.date-lieu label + label { border-top: 1px solid #c3d0d6; }
+.date-lieu svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.date-lieu input { flex: 1; min-width: 0; min-height: 48px; margin: 0; padding: 0.5rem 0.75rem 0.5rem 0.625rem; border: 0; background: none; font-size: 1rem; text-align: left; -webkit-appearance: none; appearance: none; }
+.date-lieu input:focus-visible { outline: none; }
+.date-lieu label:has(:focus-visible) { outline: 3px solid var(--jaune); outline-offset: 2px; }
+.date-lieu .vide, .date-lieu ::placeholder { color: var(--doux); opacity: 1; }
+.date-lieu ::-webkit-date-and-time-value { text-align: left; }
+.date-lieu ::-webkit-calendar-picker-indicator { display: none; }
+.date-lieu label:first-child, .date-lieu [type='date'] { cursor: pointer; }
+@media (min-width: 30rem) {
+  .date-lieu { grid-template-columns: 11rem minmax(0, 1fr); }
+  .date-lieu label + label { border-top: 0; border-left: 1px solid #c3d0d6; }
+}
+/* Sur téléphone, les quatre sols en deux lignes de deux */
+@media (max-width: 29.99rem) {
+  .choix--sol { display: grid; grid-template-columns: 1fr 1fr; }
+  .choix--sol span { justify-content: center; }
+}
+/* Les questions oui / non */
+.questions { display: grid; gap: 0.5rem; }
+.question { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.question p { font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.question .choix { flex: none; flex-wrap: nowrap; }
+.question .choix span { justify-content: center; min-width: 3.75rem; }
 .envoi { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .envoi .bouton { min-height: 45px; padding-inline: 1.5rem; }
 .envoi p { font-size: 1rem; font-weight: 600; }
@@ -218,7 +245,7 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
   .contact__in { grid-template-columns: minmax(0, 1fr) minmax(0, 35rem); }
 }
 @media (min-width: 56rem) and (pointer: fine) {
-  .besoins span { min-height: 36px; }
+  .choix span { min-height: 36px; }
   .champ input { min-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }
@@ -237,7 +264,7 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
 .refs { color: var(--page-texte); }
 .contact { background: var(--fond-2); }
 .pied { color: var(--doux-clair); }
-[data-couleur='vert'] :focus-visible { outline-color: var(--jaune); }
+[data-couleur='vert'] :focus-visible, [data-couleur='bleu'] .contact :focus-visible { outline-color: var(--jaune); }
 [data-couleur='vert'] .bandeau h2 span:last-child { color: var(--jaune); }
 </style>
 </head>
@@ -314,8 +341,8 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
       <li>Marathon de Lausanne</li>
       <li>Triathlon de Lausanne</li>
       <li>FIBA 3x3</li>
-      <li>Red Hot Chili Peppers</li>
-      <li>Radiohead</li>
+      <li>Nestlé</li>
+      <li>CIO</li>
     </ul>
   </section>
 </main>
@@ -331,20 +358,40 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
       </div>
     </div>
     <form>
+      <label class="champ"><span>Nom</span><input name="nom" autocomplete="name" maxlength="120" required></label>
+      <label class="champ moitie"><span>Téléphone</span><input name="telephone" type="tel" autocomplete="tel" maxlength="40" required></label>
+      <label class="champ moitie"><span>E-mail</span><input name="email" type="email" autocomplete="email" maxlength="160" required></label>
       <fieldset>
-        <legend>Vous avez besoin de</legend>
-        <div class="besoins">
-          <label><input type="checkbox" name="besoin[]" value="Tente" checked><span>Tente</span></label>
-          <label><input type="checkbox" name="besoin[]" value="Tables"><span>Tables</span></label>
-          <label><input type="checkbox" name="besoin[]" value="Chaises"><span>Chaises</span></label>
-          <label><input type="checkbox" name="besoin[]" value="Chauffage"><span>Chauffage</span></label>
+        <legend>Date et lieu</legend>
+        <div class="date-lieu">
+          <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3v5M15.5 3v5"/></svg><input name="date" type="date" class="vide" aria-label="Date"></label>
+          <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.5-4.6-6.75-8.1-6.75-11a6.75 6.75 0 0 1 13.5 0c0 2.9-2.25 6.4-6.75 11z"/><circle cx="12" cy="10" r="2.25"/></svg><input name="lieu" autocomplete="address-level2" maxlength="160" placeholder="Adresse ou ville" aria-label="Lieu"></label>
         </div>
       </fieldset>
-      <label class="champ moitie"><span>Votre nom</span><input name="nom" autocomplete="name" maxlength="120" required></label>
-      <label class="champ moitie"><span>Téléphone ou e-mail</span><input name="joindre" maxlength="160" required></label>
-      <label class="champ moitie"><span>Date</span><input name="date" type="date"></label>
-      <label class="champ moitie"><span>Lieu</span><input name="lieu" autocomplete="address-level2" maxlength="160"></label>
-      <label class="champ"><span>Votre événement</span><textarea name="message" rows="3" maxlength="4000"></textarea></label>
+      <fieldset>
+        <legend>Type de sol</legend>
+        <div class="choix choix--sol">
+          <label><input type="radio" name="sol" value="Herbe"><span>Herbe</span></label>
+          <label><input type="radio" name="sol" value="Tout-venant"><span>Tout-venant</span></label>
+          <label><input type="radio" name="sol" value="Goudron"><span>Goudron</span></label>
+          <label><input type="radio" name="sol" value="Béton"><span>Béton</span></label>
+        </div>
+      </fieldset>
+      <div class="questions">
+        <div class="question" role="radiogroup" aria-labelledby="q-planter">
+          <p id="q-planter">Possibilité de planter des piquets</p>
+          <div class="choix"><label><input type="radio" name="planter" value="Oui"><span>Oui</span></label><label><input type="radio" name="planter" value="Non"><span>Non</span></label></div>
+        </div>
+        <div class="question" role="radiogroup" aria-labelledby="q-camionnette">
+          <p id="q-camionnette">Accès direct en camionnette</p>
+          <div class="choix"><label><input type="radio" name="camionnette" value="Oui"><span>Oui</span></label><label><input type="radio" name="camionnette" value="Non"><span>Non</span></label></div>
+        </div>
+        <div class="question" role="radiogroup" aria-labelledby="q-eclairage">
+          <p id="q-eclairage">Besoin d’éclairage</p>
+          <div class="choix"><label><input type="radio" name="eclairage" value="Oui"><span>Oui</span></label><label><input type="radio" name="eclairage" value="Non"><span>Non</span></label></div>
+        </div>
+      </div>
+      <label class="champ"><span>Remarque</span><textarea name="message" rows="3" maxlength="4000"></textarea></label>
       <label class="piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
       <div class="envoi">
         <button class="bouton" type="submit">Envoyer</button>
@@ -4783,9 +4830,16 @@ three/build/three.module.js:
   function messagerie(d) {
     const v = (n) => (d.get(n) ?? '').trim();
     const date = v('date').split('-').reverse().join('.');
-    const lignes = [['Besoin', d.getAll('besoin[]').join(', ')], ['Date', date], ['Lieu', v('lieu')], ['Nom', v('nom')], ['Contact', v('joindre')]].filter(([, x]) => x).map(([n, x]) => `${n} : ${x}`);
+    const lignes = [['Date', date], ['Lieu', v('lieu')], ['Type de sol', v('sol')], ['Planter des piquets', v('planter')], ['Accès en camionnette', v('camionnette')], ['Éclairage', v('eclairage')], ['Nom', v('nom')], ['Téléphone', v('telephone')], ['E-mail', v('email')]].filter(([, x]) => x).map(([n, x]) => `${n} : ${x}`);
     location.href = `mailto:info@eventente.ch?subject=${encodeURIComponent(['Demande de prix', date].filter(Boolean).join(', '))}&body=${encodeURIComponent(`Bonjour,\n\n${lignes.join('\n')}\n\n${v('message')}`)}`;
   }
+  // La date : pas avant aujourd'hui, et en gris tant qu'elle n'est pas choisie
+  const quand = form.elements.date, griser = () => quand.classList.toggle('vide', !quand.value);
+  quand.min = new Date().toLocaleDateString('sv'); // AAAA-MM-JJ
+  quand.addEventListener('input', griser);
+  quand.addEventListener('click', () => { try { quand.showPicker(); } catch { /* vieux navigateur : la date se tape au clavier */ } });
+  form.addEventListener('reset', () => setTimeout(griser));
+  griser();
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = new FormData(form);
