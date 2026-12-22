@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Photos du site · Eventente Michot</title>
+<meta name="theme-color" content="#0077ad">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+<style>
+:root { --encre: #06283a; --doux: #4a6474; --jaune: #fec600; --jaune-clair: #ffd84d; --bleu: #0077ad; --trait: #b5cfdd; --fond: #e9f4fa; --rouge: #a8261b; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 400 1rem/1.5 'Schibsted Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ol { margin: 0; }
+h1 { font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+h2 { font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+a { color: inherit; text-underline-offset: 0.2em; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { margin: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.col { width: min(100% - 2.5rem, 75rem); margin-inline: auto; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: 3px; background: var(--jaune); font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 140ms; }
+.bouton:hover { background: var(--jaune-clair); }
+.bouton:disabled { opacity: 0.5; cursor: default; }
+.lien { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+.lien:disabled { opacity: 0.5; cursor: default; }
+
+.tete { background: var(--bleu); color: #fff; }
+.tete .col { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding-block: 0.625rem; }
+.tete h1 { margin-right: auto; padding-block: 0.5rem; }
+@media (max-width: 36rem) { .tete h1 { flex: 1 0 100%; padding-bottom: 0; } }
+.tete a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.tete :focus-visible, .barre :focus-visible { outline-color: var(--jaune); }
+
+/* ---------- Connexion ---------- */
+.entree { display: grid; gap: 2.5rem; padding-block: 3rem 5rem; }
+@media (min-width: 56rem) { .entree { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+.entree > div { display: grid; align-content: start; gap: 1.25rem; }
+.entree form { display: grid; gap: 1rem; }
+.entree ol { display: grid; gap: 0.875rem; padding-left: 1.25rem; }
+.entree li::marker { font-weight: 700; }
+.coche { display: flex; align-items: start; gap: 0.625rem; }
+.coche input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.125rem 0 0; accent-color: var(--encre); }
+.note { color: var(--doux); font-size: 0.9375rem; }
+.erreur { color: var(--rouge); font-weight: 600; }
+.erreur:empty { display: none; }
+
+.champ { display: grid; gap: 0.25rem; font-size: 0.875rem; font-weight: 600; }
+.champ input, .champ textarea { width: 100%; min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid var(--trait); border-radius: 3px; background: #fff; font-size: 1rem; font-weight: 400; }
+.champ textarea { resize: vertical; }
+
+/* ---------- Photos ---------- */
+.outils { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding-block: 2rem 1.25rem; }
+.outils h2 { margin-right: auto; }
+.outils input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.outils input:focus-visible + .bouton { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; margin: 0 auto; padding: 0 0 8rem; list-style: none; }
+.photo { display: flex; flex-direction: column; background: #fff; border-radius: 4px; overflow: hidden; }
+.photo__image { position: relative; aspect-ratio: 4 / 3; background: #d3e5ef; }
+.photo__image img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 140ms; }
+.photo__marque { position: absolute; left: 0; bottom: 0; padding: 0.375rem 0.75rem; background: var(--jaune); font-size: 0.875rem; font-weight: 700; }
+.photo__marque:empty { display: none; }
+.photo__corps { display: grid; gap: 0.75rem; padding: 0.875rem; }
+.photo__place { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; }
+.photo__place label { display: flex; align-items: center; gap: 0.5rem; margin-right: auto; }
+.photo__place select { min-height: 44px; padding: 0 0.5rem; border: 1px solid var(--trait); border-radius: 3px; background: #fff; font-size: 1rem; }
+.photo__place button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 3px; background: var(--fond); }
+.photo__place button:hover { background: #d3e5ef; }
+.photo__place button:disabled { opacity: 0.35; cursor: default; }
+.photo__place svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.photo__enlever { position: absolute; top: 0.625rem; right: 0.625rem; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 3px; background: #fff; font-weight: 700; box-shadow: 0 1px 4px rgb(6 40 58 / 0.35); }
+.photo__enlever:hover { background: var(--rouge); color: #fff; }
+.photo--enlevee .photo__enlever:hover { background: var(--jaune); color: var(--encre); }
+.photo--enlevee { align-self: start; }
+.photo--enlevee img { opacity: 0.3; }
+.photo--enlevee .photo__marque { background: var(--rouge); color: #fff; }
+.photo--enlevee .photo__corps { display: none; }
+.vide { padding: 3rem 0 8rem; }
+.depose { outline: 4px dashed var(--bleu); outline-offset: -12px; }
+
+/* ---------- Barre du bas ---------- */
+.barre { position: fixed; z-index: 5; inset: auto 0 0; background: var(--encre); color: #fff; padding-bottom: env(safe-area-inset-bottom); }
+.barre .col { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; padding-block: 0.75rem; }
+.barre p { flex: 1 1 14rem; font-weight: 600; }
+.barre .bouton { color: var(--encre); }
+.barre--erreur { background: var(--rouge); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<header class="tete"><div class="col">
+  <h1>Photos du site</h1>
+  <a href="../bleu/#photos" target="_blank" rel="noopener">Voir le site</a>
+  <button class="lien" type="button" id="sortir" hidden>Se déconnecter</button>
+</div></header>
+
+<noscript><p class="col" style="padding-block:2rem">Cette page a besoin de JavaScript.</p></noscript>
+
+<main class="col entree" id="entree" hidden>
+  <div>
+    <h2>Entrez votre clé</h2>
+    <form id="connexion">
+      <label class="champ">Clé GitHub<input id="cle" name="cle" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></label>
+      <label class="coche"><input type="checkbox" id="rester" checked><span>Rester connecté sur cet appareil. À décocher si l’appareil n’est pas à vous.</span></label>
+      <p class="erreur" id="refus" role="alert"></p>
+      <div><button class="bouton" type="submit">Ouvrir les photos</button></div>
+    </form>
+    <p class="note">La clé reste dans votre navigateur et n’est envoyée qu’à GitHub. Ne la donnez à personne : elle permet de changer le site.</p>
+  </div>
+  <div>
+    <h2>Pas encore de clé&nbsp;?</h2>
+    <ol>
+      <li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new?name=Photos+Eventente&amp;description=Changer+les+photos+du+site&amp;target_name=Ice-S-pice&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">la page de création de clé</a> et connectez-vous à GitHub avec le compte Ice-S-pice.</li>
+      <li>Sous «&nbsp;Repository access&nbsp;», choisissez «&nbsp;Only select repositories&nbsp;», puis «&nbsp;eventente&nbsp;».</li>
+      <li>Sous «&nbsp;Permissions&nbsp;», vérifiez que «&nbsp;Contents&nbsp;» est sur «&nbsp;Read and write&nbsp;».</li>
+      <li>Cliquez sur «&nbsp;Generate token&nbsp;», copiez la clé et collez-la ici.</li>
+    </ol>
+    <p class="note">La clé est valable un an. Ensuite, il suffit d’en refaire une.</p>
+  </div>
+</main>
+
+<main id="gestion" hidden>
+  <div class="col outils">
+    <h2 id="compte"></h2>
+    <input type="file" id="fichiers" accept="image/*" multiple>
+    <label class="bouton" for="fichiers">Ajouter des photos</label>
+  </div>
+  <p class="col vide" id="vide" hidden>Aucune photo. L’album est caché sur le site.</p>
+  <ul class="col photos" id="photos"></ul>
+</main>
+
+<div class="barre" id="barre" hidden><div class="col">
+  <p id="etat" role="status"></p>
+  <button class="lien" type="button" id="annuler">Tout annuler</button>
+  <button class="bouton" type="button" id="publier">Mettre en ligne</button>
+</div></div>
+
+<template id="modele"><li class="photo">
+  <div class="photo__image"><img alt=""><span class="photo__marque"></span><button type="button" class="photo__enlever" data-enlever>Enlever</button></div>
+  <div class="photo__corps">
+    <div class="photo__place">
+      <label>Place <select></select></label>
+      <button type="button" data-pas="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" data-pas="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <label class="champ">Titre<input data-champ="titre" maxlength="60" placeholder="Un mariage"></label>
+    <label class="champ">Précision<input data-champ="detail" maxlength="60" placeholder="6 × 6 m"></label>
+    <label class="champ">Ce qu’on voit, pour les aveugles<textarea data-champ="description" rows="2" maxlength="200"></textarea></label>
+  </div>
+</li></template>
+
+<script src="gestion.js"></script>
+</body>
+</html>
