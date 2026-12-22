@@ -47,22 +47,6 @@ function tourneSeule(toile, trois) {
   return trois;
 }
 
-/* ---------- Les photos : la liste est tenue par la page « gestion », dans photos/album.js ---------- */
-window.chargerAlbum = () => new Promise((oui) => {
-  const rendre = () => {
-    const noms = window.GROUPES ?? [{ id: '', nom: '' }];
-    oui((window.ALBUM ?? []).map((f) => (noms.some((g) => g.id === f.groupe) ? f : { ...f, groupe: noms[0].id })));
-  };
-  if (window.ALBUM) { rendre(); return; }
-  const liste = document.createElement('script');
-  liste.src = `${RACINE}../photos/album.js?${Date.now()}`; // toujours la liste du moment
-  // Photos d'essai de la page « gestion » : seulement dans le navigateur qui les a faites
-  const essai = async () => { if (localStorage.getItem('eventente-essai')) { await import(`${RACINE}../gestion/essai.js?v=3`); await window.Essai.montrer(); } };
-  liste.onload = liste.onerror = () => essai().catch(() => {}).then(rendre);
-  document.head.append(liste);
-});
-window.adressePhoto = (f) => (f.fichier.startsWith('blob:') ? f.fichier : `${RACINE}../${f.fichier}`);
-
 /* ---------- Le menu du téléphone ---------- */
 (() => {
   const bouton = document.querySelector('.tete__menu');
@@ -83,8 +67,8 @@ window.adressePhoto = (f) => (f.fichier.startsWith('blob:') ? f.fichier : `${RAC
 (() => {
   const pied = document.querySelector('.contact'), pour = pied.dataset.pour ?? '';
   pied.innerHTML = `
-  <div class="col contact__in duo">
-    <div class="duo__titre">
+  <div class="col contact__in">
+    <div>
       <h2>${pour === 'Achat' ? 'Dites-nous ce qu’il vous faut.' : 'Dites-nous la date.'}</h2>
       <a class="contact__tel" href="tel:+41795035284">079 503 52 84</a>
       <div class="contact__infos">
@@ -92,24 +76,21 @@ window.adressePhoto = (f) => (f.fichier.startsWith('blob:') ? f.fichier : `${RAC
         <p>${pour === 'Achat' ? `<a href="${RACINE}">Nous louons aussi des tentes.</a>` : `<a href="${RACINE}achat/">Nous vendons aussi des tentes neuves.</a>`}</p>
       </div>
     </div>
-      <form class="duo__visuel">
+      <form>
         <fieldset>
           <legend>C’est pour</legend>
           <div class="choix"><label><input type="radio" name="projet" value="Manifestation"><span>Manifestation</span></label><label><input type="radio" name="projet" value="Mariage ou fête"><span>Mariage ou fête</span></label><label><input type="radio" name="projet" value="Chantier"><span>Chantier</span></label><label><input type="radio" name="projet" value="Achat"><span>Achat</span></label></div>
         </fieldset>
-        <label class="champ moitie"><span>Nom</span><input name="nom" autocomplete="name" maxlength="120" required></label>
+        <label class="champ"><span>Nom</span><input name="nom" autocomplete="name" maxlength="120" required></label>
         <label class="champ moitie"><span>Téléphone</span><input name="telephone" type="tel" autocomplete="tel" maxlength="40" required></label>
         <label class="champ moitie"><span>E-mail</span><input name="email" type="email" autocomplete="email" maxlength="160" required></label>
-        <fieldset class="moitie--large" data-location>
+        <fieldset data-location>
           <legend>Date et lieu</legend>
           <div class="date-lieu">
             <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3v5M15.5 3v5"/></svg><input name="date" type="date" class="vide" aria-label="Date"></label>
             <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.5-4.6-6.75-8.1-6.75-11a6.75 6.75 0 0 1 13.5 0c0 2.9-2.25 6.4-6.75 11z"/><circle cx="12" cy="10" r="2.25"/></svg><input name="lieu" autocomplete="address-level2" maxlength="160" placeholder="Adresse ou ville" aria-label="Lieu"></label>
           </div>
         </fieldset>
-        <details class="precisions" data-location>
-          <summary>Préciser le lieu et les besoins<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
-          <div class="precisions__in">
         <fieldset data-location>
           <legend>Type de sol</legend>
           <div class="choix choix--sol">
@@ -145,8 +126,6 @@ window.adressePhoto = (f) => (f.fichier.startsWith('blob:') ? f.fichier : `${RAC
           <legend>Quel mobilier</legend>
           <div class="choix"><label><input type="checkbox" name="meubles" value="Tables"><span>Tables</span></label><label><input type="checkbox" name="meubles" value="Chaises"><span>Chaises</span></label><label><input type="checkbox" name="meubles" value="Bancs"><span>Bancs</span></label></div>
         </fieldset>
-          </div>
-        </details>
         <label class="champ"><span>Remarque</span><textarea name="message" rows="3" maxlength="4000"></textarea></label>
         <label class="piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
         <div class="envoi">
@@ -186,7 +165,6 @@ window.Demande = (() => {
       form.querySelectorAll('[name=mobilier]').forEach((r) => { r.checked = r.value === 'Oui' && meubles.length > 0; });
       form.querySelectorAll('[name=meubles]').forEach((r) => { r.checked = meubles.includes(r.value); });
       accorder();
-      if (choix.length) form.querySelector('.precisions').open = true; // on voit ce qui a été coché
     },
   };
 })();

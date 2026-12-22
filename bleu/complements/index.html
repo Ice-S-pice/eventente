@@ -10,7 +10,7 @@
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=MuseoModerno:wght@700&display=swap">
-<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
 </head>
 <body>
 <header class="accueil accueil--page">
@@ -24,38 +24,49 @@
     <a class="tete__tel" href="tel:+41795035284">079 503 52 84</a>
     <button class="tete__menu" type="button" aria-haspopup="dialog">Menu</button>
   </nav>
-  <div class="ouverture">
-    <div class="ouverture__mots"><h1>Compléments</h1><p>Chauffage, tables, chaises et bancs, à louer avec votre tente.</p><a class="bouton" href="#contact">Demander un prix</a></div>
-    <div class="ouverture__photo"><img src="../photos/scene-complements.webp" srcset="../photos/scene-complements-m.webp 900w, ../photos/scene-complements.webp 1456w" sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) 47vw, 112vw" width="1456" height="1012" fetchpriority="high" alt="Tables rondes et chaises rouges sous une tente fermée aux parois à fenêtres."></div>
+  <div class="ouverture" style="--corps: 6.8vw; --large: 58vw; --droite: -2vw; --corps-m: 14vw; --large-m: 124vw; --gauche-m: -20vw; --forme: 1.439">
+    <div class="ouverture__mots"><h1>Compléments</h1><p>À louer avec votre tente.</p><a class="bouton" href="#contact">Demander un prix</a></div>
+    <div class="ouverture__photo" style="view-transition-name: complements"><img src="../photos/scene-complements.webp" srcset="../photos/scene-complements-m.webp 900w, ../photos/scene-complements.webp 1456w" sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) 70vw, 125vw" width="1456" height="1012" fetchpriority="high" alt="Tables rondes et chaises rouges sous une tente fermée aux parois à fenêtres."></div>
   </div>
 </header>
 
 <main>
-  <section class="bloc bloc--ciel choisir" aria-labelledby="choisir-titre"><div class="col duo">
-    <div class="duo__titre"><h2 id="choisir-titre">Que vous faut-il&nbsp;?</h2></div>
-    <ul class="duo__visuel">
-      <li><label><input type="checkbox" value="Chauffage"><img class="photo" src="../photos/chauffage.webp" width="1000" height="750" loading="lazy" alt="Parasol chauffant sous une tente."><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></i><span><b>Chauffage</b>Parasol ou poêle à gaz</span></label></li>
-      <li><label><input type="checkbox" value="Tables"><img class="photo" src="../photos/tables.webp" width="1000" height="750" loading="lazy" alt="Longue table nappée de blanc sous une tente, entourée de chaises blanches."><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></i><span><b>Tables</b>Rondes ou rectangulaires</span></label></li>
-      <li><label><input type="checkbox" value="Chaises"><img class="photo" src="../photos/chaises.webp" width="900" height="771" loading="lazy" alt="Chaises pliantes rouges autour d’une table ronde." style="object-position: 50% 80%"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></i><span><b>Chaises</b>Pliantes</span></label></li>
-      <li><label><input type="checkbox" value="Bancs"><img class="photo" src="../photos/bancs.webp" width="900" height="1063" loading="lazy" alt="Deux bancs en bois autour d’une table nappée de blanc." style="object-position: 50% 80%"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></i><span><b>Bancs</b>Pour les longues tablées</span></label></li>
+  <section class="choisir bloc" aria-labelledby="choisir-titre">
+    <div class="col choisir__tete"><h2 class="grand" id="choisir-titre">Que vous faut-il&nbsp;?</h2></div>
+    <ul>
+      <li><label><input type="checkbox" value="Chauffage"><img src="../photos/chauffage.webp" width="900" height="1080" loading="lazy" alt="Parasol chauffant sous une tente."><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></i><span><b>Chauffage</b>Parasol ou poêle à gaz</span></label></li>
+      <li><label><input type="checkbox" value="Tables"><img src="../photos/tables.webp" width="900" height="1080" loading="lazy" alt="Longue table nappée de blanc, entourée de chaises blanches."><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></i><span><b>Tables</b>Rondes ou rectangulaires</span></label></li>
+      <li><label><input type="checkbox" value="Chaises"><img src="../photos/chaises.webp" width="900" height="1080" loading="lazy" alt="Chaises pliantes rouges autour d’une table ronde."><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></i><span><b>Chaises</b>Pliantes</span></label></li>
+      <li><label><input type="checkbox" value="Bancs"><img src="../photos/bancs.webp" width="900" height="1080" loading="lazy" alt="Deux bancs en bois autour d’une table nappée de blanc."><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></i><span><b>Bancs</b>Pour les longues tablées</span></label></li>
     </ul>
-    <div class="duo__suite choisir__envoi"><p aria-live="polite">Touchez les photos pour choisir.</p><a class="bouton" href="#contact">Demander un prix</a></div>
-  </div></section>
+    <div class="col choisir__envoi"><p aria-live="polite">Touchez les photos pour choisir.</p><a class="bouton" href="#contact">Demander un prix</a></div>
+  </section>
 
-  <section class="bloc photos" id="photos" data-groupe="complements" data-deja="depart17 depart23" hidden aria-labelledby="photos-titre"><div class="col">
-    <h2 id="photos-titre">D’autres photos</h2>
-    <ul class="grille">
-      
-    </ul>
-    <button class="plus" type="button" hidden>Voir toutes les photos</button>
-  </div></section>
+  <section class="album" id="photos" data-groupe="complements" data-deja="depart17 depart23" hidden aria-labelledby="album-titre">
+    <div class="col">
+      <div class="album__tete">
+        <h2 id="album-titre">D’autres photos</h2>
+        <div class="fleches">
+          <button type="button" data-pas="-1" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-pas="1" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="groupes" role="group" aria-label="Choisir un groupe de photos"></div>
+    </div>
+    <div class="livre">
+      <figure class="page page--gauche"></figure>
+      <figure class="page page--droite"></figure>
+      <div class="feuille" hidden aria-hidden="true"><figure class="page"></figure><figure class="page"></figure></div>
+    </div>
+    <p class="lu" aria-live="polite"></p>
+  </section>
 </main>
 
 <footer class="contact" id="contact"><noscript><p class="col">Appelez-nous au 079 503 52 84 ou écrivez à info@eventente.ch.</p></noscript></footer>
 
-<script src="../site.js?v=3"></script>
+<script src="../site.js?v=2"></script>
 <script src="../../photos/groupes.js"></script>
-<script src="../photos.js?v=1"></script>
+<script src="../livre.js?v=1"></script>
 <script>
 /* Ce qui est coché sur les photos est coché dans la demande */
 (() => {

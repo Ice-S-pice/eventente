@@ -10,7 +10,7 @@
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=MuseoModerno:wght@700&display=swap">
-<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
 </head>
 <body>
 <header class="accueil accueil--page">
@@ -24,50 +24,81 @@
     <a class="tete__tel" href="tel:+41795035284">079 503 52 84</a>
     <button class="tete__menu" type="button" aria-haspopup="dialog">Menu</button>
   </nav>
-  <div class="ouverture">
+  <div class="ouverture ouverture--longue" style="--corps: 9.2vw; --large: 78vw; --droite: -2vw; --haute: 40vw; --large-m: 128vw; --gauche-m: -20vw; --monte-m: 0vw; --forme: 2.301">
     <div class="ouverture__mots"><h1>Manifestations</h1><p>Courses, tournois, concerts, marchés et stands.</p><a class="bouton" href="#contact">Demander un prix</a></div>
-    <div class="ouverture__photo"><img src="../photos/scene-manifestations.webp" srcset="../photos/scene-manifestations-m.webp 1000w, ../photos/scene-manifestations.webp 1680w" sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) 47vw, 112vw" width="1680" height="730" style="--taille: 1.2" fetchpriority="high" alt="Quatre tentes blanches au sommet des gradins d’un terrain de basket couvert, au bord du lac."></div>
+    <div class="ouverture__photo" style="view-transition-name: manifestations"><img src="../photos/scene-manifestations.webp" srcset="../photos/scene-manifestations-m.webp 1000w, ../photos/scene-manifestations.webp 1680w" sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) 70vw, 125vw" width="1680" height="730" fetchpriority="high" alt="Quatre tentes blanches au sommet des gradins d’un terrain de basket couvert, au bord du lac."></div>
   </div>
 </header>
 
 <main>
-  <section class="bloc" aria-labelledby="ou-titre"><div class="col">
-    <h2 id="ou-titre">Nos tentes y étaient.</h2>
-    <ul class="grille grille--deux">
-      <li class="carte"><img class="photo" src="../photos/course.webp" width="1000" height="747" loading="lazy" alt="Le public des 20 km de Lausanne devant une rangée de tentes au bord de la piste."><h3>20 km de Lausanne</h3></li>
-      <li class="carte"><img class="photo" src="../photos/marathon.webp" width="1000" height="747" loading="lazy" alt="Trois tentes blanches derrière les barrières, au bord du tapis rouge du marathon."><h3>Marathon de Lausanne</h3></li>
-      <li class="carte"><img class="photo" src="../photos/triathlon.webp" width="1000" height="747" loading="lazy" alt="Tente à côté du podium du triathlon."><h3>Triathlon de Lausanne</h3></li>
-      <li class="carte"><img class="photo" src="../photos/basket.webp" width="1000" height="750" loading="lazy" alt="Tentes éclairées en haut des gradins, la nuit, au bord d’un terrain de basket."><h3>FIBA 3x3</h3></li>
-      <li class="carte"><img class="photo" src="../photos/concert.webp" width="1000" height="750" loading="lazy" alt="Stade rempli pour un concert, tentes au centre de la pelouse."><h3>Red Hot Chili Peppers</h3></li>
-      <li class="carte"><img class="photo" src="../photos/noel.webp" width="1000" height="750" loading="lazy" alt="Tente rouge éclairée sur un tapis rouge, la nuit."><h3>Marché de Noël</h3></li>
+  <section class="bloc" style="background: #fff; overflow: clip"><div class="col">
+    <h2 class="grand">Nos tentes y étaient.</h2>
+    <ul class="liste">
+      <li class="la"><button class="liste__nom" type="button">20 km de Lausanne</button><div class="liste__photo"><img src="../photos/course.webp" width="1000" height="750" alt="Le public des 20 km de Lausanne devant une rangée de tentes au bord de la piste."></div></li>
+      <li><button class="liste__nom" type="button">Marathon de Lausanne</button><div class="liste__photo"><img src="../photos/marathon.webp" width="1000" height="750" loading="lazy" alt="Trois tentes blanches derrière les barrières, au bord du tapis rouge du marathon."></div></li>
+      <li><button class="liste__nom" type="button">Triathlon de Lausanne</button><div class="liste__photo"><img src="../photos/triathlon.webp" width="1000" height="750" loading="lazy" alt="Tente à côté du podium du triathlon."></div></li>
+      <li><button class="liste__nom" type="button">FIBA 3x3</button><div class="liste__photo"><img src="../photos/basket.webp" width="1000" height="750" loading="lazy" alt="Tentes éclairées en haut des gradins, la nuit, au bord d’un terrain de basket."></div></li>
+      <li><button class="liste__nom" type="button">Red Hot Chili Peppers</button><div class="liste__photo"><img src="../photos/concert.webp" width="1000" height="750" loading="lazy" alt="Stade rempli pour un concert, tentes au centre de la pelouse."></div></li>
+      <li><button class="liste__nom" type="button">Marché de Noël</button><div class="liste__photo"><img src="../photos/noel.webp" width="1000" height="750" loading="lazy" alt="Tente rouge éclairée sur un tapis rouge, la nuit."></div></li>
     </ul>
   </div></section>
 
-  <section class="bloc bloc--ciel" aria-labelledby="taille-titre"><div class="col">
-    <h2 id="taille-titre">Petite ou très longue.</h2>
-    <div class="grille grille--texte">
-      <div><h3>En ligne</h3><p>Une tente après l’autre, le long d’une rue ou d’une piste.</p></div>
-      <div><h3>Réunies</h3><p>Plusieurs tentes accolées font un seul grand espace.</p></div>
-      <div><h3>Sur tous les sols</h3><p>Herbe, gravier, goudron ou béton. Où l’on ne peut rien planter, on les leste.</p></div>
+  <section class="face bloc" style="padding-top: 0"><div class="col face__in">
+    <img class="photo" src="../photos/ville.webp" width="1000" height="750" loading="lazy" alt="Longue rangée de tentes blanches le long d’un parc, tables et chaises dessous." style="object-position: 80% 50%">
+    <div class="face__mots">
+      <h2 class="grand">Petite ou très longue.</h2>
+      <dl>
+        <div><dt>En ligne</dt><dd>Une tente après l’autre, le long d’une rue ou d’une piste.</dd></div>
+        <div><dt>Réunies</dt><dd>Plusieurs tentes accolées font un seul grand espace.</dd></div>
+        <div><dt>Sur tous les sols</dt><dd>Herbe, gravier, goudron ou béton. Où l’on ne peut rien planter, on les leste.</dd></div>
+      </dl>
+      <a class="suite" href="../#tailles">Voir les tailles</a>
     </div>
-    <a class="suite" href="../#tailles" style="margin-top: 1.5rem">Voir les tailles</a>
   </div></section>
 
-  <section class="bloc photos" id="photos" data-groupe="manifestations" data-deja="depart05 depart11 depart12 depart16 depart20" aria-labelledby="photos-titre"><div class="col">
-    <h2 id="photos-titre">D’autres photos</h2>
-    <ul class="grille">
-      <li class="carte"></li>
-      <li class="carte"></li>
-      <li class="carte"></li>
-    </ul>
-    <button class="plus" type="button" hidden>Voir toutes les photos</button>
-  </div></section>
+  <section class="album" id="photos" data-groupe="manifestations" data-deja="depart05 depart06 depart11 depart12 depart16 depart20" aria-labelledby="album-titre">
+    <div class="col">
+      <div class="album__tete">
+        <h2 id="album-titre">D’autres photos</h2>
+        <div class="fleches">
+          <button type="button" data-pas="-1" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-pas="1" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="groupes" role="group" aria-label="Choisir un groupe de photos"></div>
+    </div>
+    <div class="livre">
+      <figure class="page page--gauche"></figure>
+      <figure class="page page--droite"></figure>
+      <div class="feuille" hidden aria-hidden="true"><figure class="page"></figure><figure class="page"></figure></div>
+    </div>
+    <p class="lu" aria-live="polite"></p>
+  </section>
 </main>
 
 <footer class="contact" id="contact" data-pour="Manifestation"><noscript><p class="col">Appelez-nous au 079 503 52 84 ou écrivez à info@eventente.ch.</p></noscript></footer>
 
-<script src="../site.js?v=3"></script>
+<script src="../site.js?v=2"></script>
 <script src="../../photos/groupes.js"></script>
-<script src="../photos.js?v=1"></script>
+<script src="../livre.js?v=1"></script>
+<script>
+/* Les noms à gauche, la photo du nom choisi à droite */
+(() => {
+  const noms = [...document.querySelectorAll('.liste li')];
+  const montrer = (li) => noms.forEach((n) => n.classList.toggle('la', n === li));
+  noms.forEach((li) => {
+    const b = li.querySelector('button');
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') montrer(li); });
+    b.addEventListener('focus', () => montrer(li));
+    b.addEventListener('click', () => montrer(li));
+  });
+  // Les photos suivantes arrivent dès que la liste approche : aucune ne manque au survol
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    noms.forEach((li) => { li.querySelector('img').loading = 'eager'; });
+  }, { rootMargin: '300px' }).observe(noms[0]);
+})();
+</script>
 </body>
 </html>
