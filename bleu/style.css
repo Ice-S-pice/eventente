@@ -93,17 +93,7 @@ button { background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
 .tailles [open] summary svg { transform: rotate(180deg); }
 .tailles details p { max-width: 32rem; margin-inline: auto; line-height: 1.5; text-wrap: balance; }
 @media (min-width: 60rem) { .tente3d { height: clamp(26rem, 54svh, 40rem); } }
-/* Le geste : une main fait tourner la tente, la flèche et la phrase restent jusqu'à ce que le visiteur l'ait tournée */
-.tailles .scene { margin-block: -1.5rem 2.5rem; }
-.geste { position: absolute; inset: auto 0 -1.25rem; display: grid; justify-items: center; gap: 0.25rem; font-size: 1.125rem; font-weight: 600; line-height: 1.25; pointer-events: none; transition: opacity 200ms; }
-.geste svg { width: 13rem; height: auto; fill: none; stroke: var(--bleu); stroke-width: 3.5; }
-.geste--fini { opacity: 0; }
-.geste__souris { display: none; }
-@media (hover: hover) and (pointer: fine) { .geste__doigt { display: none; } .geste__souris { display: inline; } }
-.main { position: absolute; left: calc(50% - 30px); top: 50%; width: 64px; height: 75px; opacity: 0; pointer-events: none; transition: opacity 180ms; }
-.main--la { opacity: 1; }
-.main svg { display: block; width: 100%; height: 100%; overflow: visible; fill: #fff; stroke: #10251d; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.main circle { fill: rgb(254 198 0 / 0.45); stroke: var(--jaune); }
+.tailles .scene { margin-block: -1.5rem 0; }
 
 .bandeau { padding-block: 5rem; background: var(--jaune); }
 .bandeau .col { display: grid; gap: 1.5rem; }

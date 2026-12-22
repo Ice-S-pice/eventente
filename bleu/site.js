@@ -16,10 +16,36 @@ let tente3D = null;
 window.charger3D = () => (tente3D ??= new Promise((oui, non) => {
   const s = document.createElement('script');
   s.src = `${RACINE}tente3d.js?v=1`;
-  s.onload = () => oui(window.Tente3D);
+  s.onload = () => oui((toile) => tourneSeule(toile, window.Tente3D(toile)));
   s.onerror = non;
   document.head.append(s);
 }));
+
+// La tente tourne toute seule, lentement, tant qu'elle est à l'écran. Le doigt ou la souris peut la tenir ; relâchée, elle repart.
+const TOUR = 40; // secondes pour un tour complet
+function tourneSeule(toile, trois) {
+  const sansMouvement = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false, tenue = false, image = 0, avant = 0, elan = 0;
+  const pas = (t) => {
+    const duree = Math.min(0.25, Math.max(0, (t - avant) / 1000));
+    avant = t;
+    elan = Math.min(1, elan + duree / 1.5); // départ en douceur
+    trois.tourner(elan * duree * 2 * Math.PI / TOUR);
+    image = requestAnimationFrame(pas);
+  };
+  const accorder = () => {
+    cancelAnimationFrame(image);
+    if (!visible || tenue || sansMouvement.matches) return;
+    avant = performance.now();
+    image = requestAnimationFrame(pas);
+  };
+  new IntersectionObserver((e) => { visible = e.at(-1).isIntersecting; accorder(); }).observe(toile);
+  sansMouvement.addEventListener('change', accorder);
+  toile.addEventListener('pointerdown', () => { tenue = true; accorder(); });
+  toile.addEventListener('pointerup', () => { tenue = false; elan = 0; accorder(); });
+  toile.addEventListener('pointercancel', () => { tenue = false; accorder(); }); // le doigt faisait défiler la page
+  return trois;
+}
 
 /* ---------- Le menu du téléphone ---------- */
 (() => {
