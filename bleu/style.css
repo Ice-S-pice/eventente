@@ -55,9 +55,7 @@ button { background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
 .une--1 { align-content: start; padding-bottom: calc(min(94vw, 42svh) * 0.84); overflow: clip; }
 @media (min-width: 40rem) and (max-aspect-ratio: 1 / 1) { .une--1 .decoupe { --haut: 55svh; } }
 .une--1 .une__mots { position: relative; z-index: 1; }
-/* « Location et vente » est réglé pour avoir exactement la largeur de « de tentes » */
-.une--1 h1 { font-size: min(20vw, 10rem); }
-.une--1 h1 span:first-child { font-size: 0.545em; line-height: 1.15; letter-spacing: -0.025em; white-space: nowrap; }
+@media (max-width: 21rem) { .une--1 p { font-size: 0.9375rem; } }
 @media (max-width: 43.99rem) {
   .tete { padding-inline: 1.25rem; }
 }
