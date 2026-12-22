@@ -56,9 +56,9 @@ button { background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
 .une p span { display: block; }
 .une .bouton { min-height: 56px; padding-inline: 1.75rem; font-size: 1.125rem; justify-self: start; }
 .une__photo { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Deux images superposées : le décor ton sur ton dans le bleu du site (--fond), et les tentes détourées en couleur.
+/* Deux images superposées : le décor ton sur ton dans le bleu du site (--fond), et la tente détourée en couleur.
    La photo d'origine fait 1600 px de large : au-delà de ces tailles, elle devient floue. */
-.decoupe { --haut: min(90vw, 48svh); position: absolute; left: -1vw; bottom: 0; height: var(--haut); aspect-ratio: 2000 / 889; }
+.decoupe { --haut: min(94vw, 42svh); position: absolute; left: 50%; bottom: 0; height: var(--haut); aspect-ratio: 1600 / 1000; transform: translateX(-55.4%); }
 .decoupe img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .decoupe__couleur { mask: linear-gradient(100deg, #000 45%, transparent 62%) 0 0 / 270% 100% no-repeat; transition: mask-position 1.9s cubic-bezier(0.45, 0, 0.15, 1) 250ms; }
 .decoupe__couleur.attend { mask-position: 100% 0; transition: none; }
@@ -67,7 +67,8 @@ button { background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
 .une h1 { font-size: min(18.5vw, 9rem); }
 .une--1, .une--3 { align-content: space-between; gap: 1.5rem; padding-top: 1.75rem; }
 .une__mots { display: grid; gap: 1.25rem; padding-inline: 1.25rem; }
-.une--1 { align-content: start; padding-bottom: calc(min(90vw, 48svh) * 0.95); }
+.une--1 { align-content: start; padding-bottom: calc(min(94vw, 42svh) * 0.84); overflow: clip; }
+@media (min-width: 40rem) and (max-aspect-ratio: 1 / 1) { .une--1 .decoupe { --haut: 55svh; } }
 .une--1 .une__mots { position: relative; z-index: 1; }
 .une--3 { padding-bottom: 1.5rem; }
 .une--3 h1 { padding-inline: 1.25rem; }
@@ -89,11 +90,11 @@ button { background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
 @media (min-width: 40rem) and (min-aspect-ratio: 1 / 1) {
   .accueil { height: calc(100svh - var(--barre, 0px)); min-height: 20rem; }
   .une__mots { align-content: center; gap: clamp(1rem, 4svh, 2.25rem); padding-inline: 2.5vw; }
-  /* Le titre à gauche, la rangée de tentes part de son bord et sort de l'écran à droite */
+  /* Le titre à gauche, la tente à droite ; le lac se fond derrière le titre */
   .une--1 { grid-template-columns: 1fr; align-content: stretch; padding: 0; }
   .une--1 .une__mots { padding-bottom: 4svh; }
   .une--1 h1 { font-size: min(9.2vw, 25svh); }
-  .une--1 .decoupe { --haut: min(35.3vw, 90svh - 64px); left: 38.75vw; }
+  .une--1 .decoupe { --haut: min(47vw, 106svh - 68px); left: auto; right: -2.4vw; transform: none; }
   .une--2 { grid-template: 1fr / 42% 58%; }
   .une--2 .une__mots { padding-block: 0 4svh; }
   .une--2 h1 { font-size: min(8.4vw, 24svh); }
@@ -421,11 +422,11 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
   <div class="une une--1">
     <div class="une__mots"><h1><span>Location</span> <span>de tentes</span></h1><p>Livrées et montées partout en Suisse.</p><a class="bouton" href="#contact">Demander un prix</a></div>
     <div class="decoupe">
-      <img src="photos/accueil-bleu.webp" alt="" width="2000" height="889" fetchpriority="high">
-      <img class="decoupe__couleur" src="photos/accueil-couleur.webp" alt="Huit tentes blanches en enfilade au bord d’un court de tennis en terre battue, tables et chaises dessous." width="2000" height="889" fetchpriority="high">
+      <img src="photos/accueil-lac-bleu.webp" alt="" width="1600" height="1000" fetchpriority="high">
+      <img class="decoupe__couleur" src="photos/accueil-lac-couleur.webp" alt="Tente blanche aux rideaux noués, sur une terrasse fleurie face au lac et aux montagnes." width="1600" height="1000" fetchpriority="high">
     </div>
     <script>
-    /* La scène arrive en bleu, puis la couleur gagne les tentes, de la première à la dernière */
+    /* La scène arrive en bleu, puis la couleur gagne la tente, de gauche à droite */
     (() => {
       const image = document.querySelector('.decoupe__couleur');
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || !image.decode) return;
