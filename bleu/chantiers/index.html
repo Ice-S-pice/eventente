@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tentes pour chantiers · Eventente Michot</title>
+<meta name="description" content="Location de tentes pour une première pierre, un bouquet de chantier ou une inauguration en Suisse romande. Lestées, sans rien planter. Livrées et montées par Eventente Michot.">
+<meta name="theme-color" content="#0077ad">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=MuseoModerno:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css?v=1">
+</head>
+<body>
+<header class="accueil accueil--page">
+  <nav class="tete" aria-label="Menu">
+    <a class="tete__logo" href="../" aria-label="Eventente Michot, accueil"><img src="../logo.png" alt="" width="349" height="125"></a>
+    <a class="tete__page" href="../manifestations/">Manifestations</a>
+    <a class="tete__page" href="../mariages-et-fetes/">Mariages et fêtes</a>
+    <a class="tete__page" href="../chantiers/" aria-current="page">Chantiers</a>
+    <a class="tete__page" href="../complements/">Compléments</a>
+    <a class="tete__page" href="../achat/">Achat</a>
+    <a class="tete__tel" href="tel:+41795035284">079 503 52 84</a>
+    <button class="tete__menu" type="button" aria-haspopup="dialog">Menu</button>
+  </nav>
+  <div class="ouverture" style="--corps: 11.4vw; --part: 0.34; --large: 39vw; --droite: 5vw; --haute: 34vw; --corps-m: 17vw; --large-m: 112vw; --gauche-m: -3vw; --forme: 1.720">
+    <div class="ouverture__mots"><h1>Chantiers</h1><p>Première pierre, bouquet de chantier, inauguration.</p><a class="bouton" href="#contact">Demander un prix</a></div>
+    <div class="ouverture__photo" style="view-transition-name: chantiers"><img src="../photos/scene-chantiers.webp" srcset="../photos/scene-chantiers-m.webp 800w, ../photos/scene-chantiers.webp 1280w" sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) 70vw, 125vw" width="1280" height="744" fetchpriority="high" alt="Tente blanche sur une dalle en béton, deux personnes casquées devant, le lac derrière."></div>
+  </div>
+</header>
+
+<main>
+  <section class="bloc" style="background: #fff; overflow: clip"><div class="col">
+    <h2 class="grand chantier__tete">De la première pierre à l’inauguration.</h2>
+    <ol class="etapes">
+      <li><img class="photo" src="../photos/premiere-pierre.webp" width="1000" height="747" loading="lazy" alt="Sous la tente, une dalle en béton et la bâche de l’entreprise Steiner au fond."><h3>Première pierre</h3><p>Une tente posée sur la dalle, le temps des discours.</p></li>
+      <li><img class="photo" src="../photos/bouquet.webp" width="1000" height="747" loading="lazy" alt="Six tentes blanches réunies sur un chantier, tables hautes nappées et buffet dessous."><h3>Bouquet de chantier</h3><p>Le repas de toute l’équipe à l’abri. Ici, six tentes réunies.</p></li>
+      <li><img class="photo" src="../photos/inauguration.webp" width="1000" height="642" loading="lazy" alt="Longue rangée de tentes blanches sur une route neuve, les Alpes derrière." style="object-position: 40% 50%"><h3>Inauguration</h3><p>Des tentes en ligne pour accueillir le public.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="face face--grande face--inverse" style="background: var(--jaune)">
+    <picture><source media="(max-width: 48rem)" srcset="../photos/neige-m.webp"><img class="photo" src="../photos/neige.webp" width="1500" height="1500" loading="lazy" alt="Parasols chauffants sous une tente fermée, la neige sur le chantier derrière." style="object-position: 50% 40%"></picture>
+    <div class="face__mots">
+      <h2 class="grand">Rien à planter.</h2>
+      <p>Sur le béton, le gravier ou le goudron, on leste les tentes. En hiver, on les ferme et on les chauffe.</p>
+      <a class="suite" href="../complements/">Voir le chauffage et les tables</a>
+    </div>
+  </section>
+
+  <section class="album" id="photos" data-groupe="chantiers" data-deja="depart21 depart22" hidden aria-labelledby="album-titre">
+    <div class="col">
+      <div class="album__tete">
+        <h2 id="album-titre">D’autres photos</h2>
+        <div class="fleches">
+          <button type="button" data-pas="-1" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-pas="1" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="groupes" role="group" aria-label="Choisir un groupe de photos"></div>
+    </div>
+    <div class="livre">
+      <figure class="page page--gauche"></figure>
+      <figure class="page page--droite"></figure>
+      <div class="feuille" hidden aria-hidden="true"><figure class="page"></figure><figure class="page"></figure></div>
+    </div>
+    <p class="lu" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="contact" id="contact" data-pour="Chantier"><noscript><p class="col">Appelez-nous au 079 503 52 84 ou écrivez à info@eventente.ch.</p></noscript></footer>
+
+<script src="../site.js?v=1"></script>
+<script src="../../photos/groupes.js"></script>
+<script src="../livre.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tentes pour mariages et fêtes · Eventente Michot</title>
+<meta name="description" content="Location de tentes pour mariages, anniversaires et repas de famille en Suisse romande, avec rideaux ou parois à fenêtres. Livrées et montées par Eventente Michot.">
+<meta name="theme-color" content="#0077ad">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=MuseoModerno:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css?v=1">
+</head>
+<body>
+<header class="accueil accueil--page">
+  <nav class="tete" aria-label="Menu">
+    <a class="tete__logo" href="../" aria-label="Eventente Michot, accueil"><img src="../logo.png" alt="" width="349" height="125"></a>
+    <a class="tete__page" href="../manifestations/">Manifestations</a>
+    <a class="tete__page" href="../mariages-et-fetes/" aria-current="page">Mariages et fêtes</a>
+    <a class="tete__page" href="../chantiers/">Chantiers</a>
+    <a class="tete__page" href="../complements/">Compléments</a>
+    <a class="tete__page" href="../achat/">Achat</a>
+    <a class="tete__tel" href="tel:+41795035284">079 503 52 84</a>
+    <button class="tete__menu" type="button" aria-haspopup="dialog">Menu</button>
+  </nav>
+  <div class="ouverture" style="--corps: 8.4vw; --large: 65vw; --droite: -2vw; --corps-m: 16.5vw; --large-m: 118vw; --gauche-m: -11vw; --forme: 1.538">
+    <div class="ouverture__mots"><h1><span>Mariages</span> <span>et fêtes</span></h1><p>Mariages, anniversaires, repas de famille.</p><a class="bouton" href="#contact">Demander un prix</a></div>
+    <div class="ouverture__photo" style="view-transition-name: mariages-et-fetes"><img src="../photos/scene-fetes.webp" srcset="../photos/scene-fetes-m.webp 900w, ../photos/scene-fetes.webp 1600w" sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) 70vw, 125vw" width="1600" height="1040" fetchpriority="high" alt="Deux tentes blanches à rideaux devant un chalet en pierre, une longue table nappée de blanc dessous."></div>
+  </div>
+</header>
+
+<main>
+  <section class="bloc" style="background: #fff"><div class="col">
+    <h2 class="grand">Ouverte, à rideaux ou fermée.</h2>
+    <div class="trois">
+      <figure><img class="photo" src="../photos/jardin.webp" width="1000" height="750" loading="lazy" alt="Tente blanche sur une pelouse, rideaux attachés aux quatre coins." style="object-position: 12% 50%"><figcaption><b>À rideaux</b>Attachés aux quatre coins. Ici, une 4 × 6 m.</figcaption></figure>
+      <figure><img class="photo" src="../photos/ouverte.webp" width="1000" height="750" loading="lazy" alt="Deux tentes ouvertes réunies au-dessus de tables et de chaises, le lac au fond."><figcaption><b>Ouverte</b>De l’ombre, et la vue.</figcaption></figure>
+      <figure><img class="photo" src="../photos/fenetres.webp" width="1000" height="750" loading="lazy" alt="Tente blanche aux parois à fenêtres, dans un parc."><figcaption><b>Fermée</b>Des parois pleines ou à fenêtres, contre le vent et la pluie.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="invites bloc" aria-labelledby="invites-titre"><div class="col invites__in">
+    <div>
+      <h2 class="grand" id="invites-titre">Combien d’invités&nbsp;?</h2>
+      <input type="range" id="invites" min="10" max="200" step="5" value="60" aria-labelledby="invites-titre">
+      <div class="choix" role="radiogroup" aria-label="Tables">
+        <label><input type="radio" name="table" value="longues" checked><span>Tables longues</span></label>
+        <label><input type="radio" name="table" value="rondes"><span>Tables rondes</span></label>
+      </div>
+    </div>
+    <div>
+      <output for="invites"><span class="invites__n">60</span><span class="invites__tente"></span><span class="invites__surface"></span></output>
+      <a class="bouton" href="#contact">Demander un prix</a>
+    </div>
+  </div></section>
+
+  <section class="face face--grande">
+    <picture><source media="(max-width: 48rem)" srcset="../photos/soir-m.webp"><img class="photo" src="../photos/soir.webp" width="1920" height="1440" loading="lazy" alt="Salon et table sous une tente fermée de parois transparentes, le soleil se couche sur le lac." style="object-position: 62% 40%"></picture>
+    <div class="face__mots">
+      <h2 class="grand">On reste jusqu’au soir.</h2>
+      <p>Chauffage, tables, chaises et bancs se louent avec la tente.</p>
+      <a class="suite" href="../complements/">Voir les compléments</a>
+    </div>
+  </section>
+
+  <section class="album" id="photos" data-groupe="fetes" data-deja="depart03 depart18" aria-labelledby="album-titre">
+    <div class="col">
+      <div class="album__tete">
+        <h2 id="album-titre">D’autres photos</h2>
+        <div class="fleches">
+          <button type="button" data-pas="-1" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-pas="1" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="groupes" role="group" aria-label="Choisir un groupe de photos"></div>
+    </div>
+    <div class="livre">
+      <figure class="page page--gauche"></figure>
+      <figure class="page page--droite"></figure>
+      <div class="feuille" hidden aria-hidden="true"><figure class="page"></figure><figure class="page"></figure></div>
+    </div>
+    <p class="lu" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="contact" id="contact" data-pour="Mariage ou fête"><noscript><p class="col">Appelez-nous au 079 503 52 84 ou écrivez à info@eventente.ch.</p></noscript></footer>
+
+<script src="../site.js?v=1"></script>
+<script src="../../photos/groupes.js"></script>
+<script src="../livre.js?v=1"></script>
+<script>
+/* Le nombre d'invités donne la surface, puis les tentes : environ 1 m² par personne, 1,5 m² avec des tables rondes */
+(() => {
+  const zone = document.querySelector('.invites'), curseur = zone.querySelector('#invites');
+  const TENTES = [[9, '3 × 3'], [13.5, '3 × 4,5'], [16, '4 × 4'], [18, '3 × 6'], [24, '4 × 6'], [25, '5 × 5'], [36, '6 × 6']];
+  const mots = ['', 'une tente', 'deux tentes', 'trois tentes', 'quatre tentes', 'cinq tentes', 'six tentes', 'sept tentes', 'huit tentes', 'neuf tentes'];
+  function tentes(m2) {
+    if (m2 <= 36) return `une tente ${TENTES.find(([s]) => s >= m2)[1]} m`;
+    const n = Math.floor(m2 / 36), reste = m2 - n * 36;
+    if (!reste) return `${mots[n]} 6 × 6 m réunies`;
+    return reste <= 18 ? `${mots[n]} 6 × 6 m et une 3 × 6 m` : `${mots[n + 1]} 6 × 6 m réunies`;
+  }
+  function calculer() {
+    const n = Number(curseur.value), rondes = zone.querySelector('[name=table]:checked').value === 'rondes', m2 = n * (rondes ? 1.5 : 1);
+    const t = tentes(m2).replace(/ × /g, '\u00a0×\u00a0').replace(/ m/g, '\u00a0m');
+    zone.querySelector('.invites__n').textContent = n;
+    zone.querySelector('.invites__tente').textContent = `Par exemple ${t}.`;
+    zone.querySelector('.invites__surface').textContent = `Environ ${String(m2).replace('.', ',')} m² à table. C’est approximatif, tout dépend de vos tables.`;
+    curseur.setAttribute('aria-valuetext', `${n} invités`);
+    return `Environ ${n} invités, tables ${rondes ? 'rondes' : 'longues'}`;
+  }
+  zone.addEventListener('input', calculer);
+  zone.querySelector('.bouton').addEventListener('click', () => Demande.proposer(calculer()));
+  calculer();
+})();
+</script>
+</body>
+</html>
