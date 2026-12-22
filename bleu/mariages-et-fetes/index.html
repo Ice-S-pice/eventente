@@ -10,7 +10,7 @@
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=MuseoModerno:wght@700&display=swap">
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body>
 <header class="accueil accueil--page">
@@ -24,71 +24,58 @@
     <a class="tete__tel" href="tel:+41795035284">079 503 52 84</a>
     <button class="tete__menu" type="button" aria-haspopup="dialog">Menu</button>
   </nav>
-  <div class="ouverture" style="--corps: 8.4vw; --large: 65vw; --droite: -2vw; --corps-m: 16.5vw; --large-m: 118vw; --gauche-m: -11vw; --forme: 1.538">
-    <div class="ouverture__mots"><h1><span>Mariages</span> <span>et fêtes</span></h1><p>Mariages, anniversaires, repas de famille.</p><a class="bouton" href="#contact">Demander un prix</a></div>
-    <div class="ouverture__photo" style="view-transition-name: mariages-et-fetes"><img src="../photos/scene-fetes.webp" srcset="../photos/scene-fetes-m.webp 900w, ../photos/scene-fetes.webp 1600w" sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) 70vw, 125vw" width="1600" height="1040" fetchpriority="high" alt="Deux tentes blanches à rideaux devant un chalet en pierre, une longue table nappée de blanc dessous."></div>
+  <div class="ouverture">
+    <div class="ouverture__mots"><h1>Mariages et fêtes</h1><p>Mariages, anniversaires, repas de famille.</p><a class="bouton" href="#contact">Demander un prix</a></div>
+    <div class="ouverture__photo"><img src="../photos/scene-fetes.webp" srcset="../photos/scene-fetes-m.webp 900w, ../photos/scene-fetes.webp 1600w" sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) 47vw, 112vw" width="1600" height="1040" fetchpriority="high" alt="Deux tentes blanches à rideaux devant un chalet en pierre, une longue table nappée de blanc dessous."></div>
   </div>
 </header>
 
 <main>
-  <section class="bloc" style="background: #fff"><div class="col">
-    <h2 class="grand">Ouverte, à rideaux ou fermée.</h2>
-    <div class="trois">
-      <figure><img class="photo" src="../photos/jardin.webp" width="1000" height="750" loading="lazy" alt="Tente blanche sur une pelouse, rideaux attachés aux quatre coins." style="object-position: 12% 50%"><figcaption><b>À rideaux</b>Attachés aux quatre coins. Ici, une 4 × 6 m.</figcaption></figure>
-      <figure><img class="photo" src="../photos/ouverte.webp" width="1000" height="750" loading="lazy" alt="Deux tentes ouvertes réunies au-dessus de tables et de chaises, le lac au fond."><figcaption><b>Ouverte</b>De l’ombre, et la vue.</figcaption></figure>
-      <figure><img class="photo" src="../photos/fenetres.webp" width="1000" height="750" loading="lazy" alt="Tente blanche aux parois à fenêtres, dans un parc."><figcaption><b>Fermée</b>Des parois pleines ou à fenêtres, contre le vent et la pluie.</figcaption></figure>
-    </div>
+  <section class="bloc" aria-labelledby="trois-titre"><div class="col">
+    <h2 id="trois-titre">Ouverte, à rideaux ou fermée.</h2>
+    <ul class="grille">
+      <li class="carte"><img class="photo" src="../photos/ouverte.webp" width="1000" height="750" loading="lazy" alt="Deux tentes ouvertes réunies au-dessus de tables et de chaises, le lac au fond."><h3>Ouverte</h3><p>De l’ombre, et la vue.</p></li>
+      <li class="carte"><img class="photo" src="../photos/jardin.webp" width="1000" height="562" loading="lazy" alt="Tente blanche sur une pelouse, rideaux attachés aux quatre coins." style="object-position: 12% 50%"><h3>À rideaux</h3><p>Attachés aux quatre coins. Ici, une 4 × 6 m.</p></li>
+      <li class="carte"><img class="photo" src="../photos/fenetres.webp" width="1000" height="750" loading="lazy" alt="Tente blanche aux parois à fenêtres, dans un parc."><h3>Fermée</h3><p>Des parois pleines ou à fenêtres, contre le vent et la pluie.</p></li>
+    </ul>
   </div></section>
 
-  <section class="invites bloc" aria-labelledby="invites-titre"><div class="col invites__in">
-    <div>
-      <h2 class="grand" id="invites-titre">Combien d’invités&nbsp;?</h2>
+  <section class="bloc bloc--ciel invites" aria-labelledby="invites-titre"><div class="col duo">
+    <div class="duo__titre"><h2 id="invites-titre">Combien d’invités&nbsp;?</h2></div>
+    <div class="duo__visuel">
+      <p class="invites__compte" aria-hidden="true"><span class="invites__n">60</span> invités</p>
       <input type="range" id="invites" min="10" max="200" step="5" value="60" aria-labelledby="invites-titre">
       <div class="choix" role="radiogroup" aria-label="Tables">
         <label><input type="radio" name="table" value="longues" checked><span>Tables longues</span></label>
         <label><input type="radio" name="table" value="rondes"><span>Tables rondes</span></label>
       </div>
+      <output for="invites"><span class="invites__tente"></span><span class="invites__surface"></span></output>
     </div>
-    <div>
-      <output for="invites"><span class="invites__n">60</span><span class="invites__tente"></span><span class="invites__surface"></span></output>
-      <a class="bouton" href="#contact">Demander un prix</a>
-    </div>
+    <div class="duo__suite"><a class="bouton" href="#contact">Demander un prix</a></div>
   </div></section>
 
-  <section class="face face--grande">
-    <picture><source media="(max-width: 48rem)" srcset="../photos/soir-m.webp"><img class="photo" src="../photos/soir.webp" width="1920" height="1440" loading="lazy" alt="Salon et table sous une tente fermée de parois transparentes, le soleil se couche sur le lac." style="object-position: 62% 40%"></picture>
-    <div class="face__mots">
-      <h2 class="grand">On reste jusqu’au soir.</h2>
-      <p>Chauffage, tables, chaises et bancs se louent avec la tente.</p>
-      <a class="suite" href="../complements/">Voir les compléments</a>
-    </div>
-  </section>
+  <section class="bloc" aria-labelledby="soir-titre"><div class="col duo">
+    <div class="duo__titre"><h2 id="soir-titre">On reste jusqu’au soir.</h2><p>Chauffage, tables, chaises et bancs se louent avec la tente.</p></div>
+    <div class="duo__visuel"><picture><source media="(max-width: 48rem)" srcset="../photos/soir-m.webp"><img class="photo" src="../photos/soir.webp" width="1920" height="1440" loading="lazy" alt="Salon et table sous une tente fermée de parois transparentes, le soleil se couche sur le lac."></picture></div>
+    <div class="duo__suite"><a class="suite" href="../complements/">Voir les compléments</a></div>
+  </div></section>
 
-  <section class="album" id="photos" data-groupe="fetes" data-deja="depart03 depart18" aria-labelledby="album-titre">
-    <div class="col">
-      <div class="album__tete">
-        <h2 id="album-titre">D’autres photos</h2>
-        <div class="fleches">
-          <button type="button" data-pas="-1" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" data-pas="1" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-      </div>
-      <div class="groupes" role="group" aria-label="Choisir un groupe de photos"></div>
-    </div>
-    <div class="livre">
-      <figure class="page page--gauche"></figure>
-      <figure class="page page--droite"></figure>
-      <div class="feuille" hidden aria-hidden="true"><figure class="page"></figure><figure class="page"></figure></div>
-    </div>
-    <p class="lu" aria-live="polite"></p>
-  </section>
+  <section class="bloc photos" id="photos" data-groupe="fetes" data-deja="depart03 depart18" aria-labelledby="photos-titre"><div class="col">
+    <h2 id="photos-titre">D’autres photos</h2>
+    <ul class="grille">
+      <li class="carte"></li>
+      <li class="carte"></li>
+      <li class="carte"></li>
+    </ul>
+    <button class="plus" type="button">Voir toutes les photos</button>
+  </div></section>
 </main>
 
 <footer class="contact" id="contact" data-pour="Mariage ou fête"><noscript><p class="col">Appelez-nous au 079 503 52 84 ou écrivez à info@eventente.ch.</p></noscript></footer>
 
-<script src="../site.js?v=2"></script>
+<script src="../site.js?v=3"></script>
 <script src="../../photos/groupes.js"></script>
-<script src="../livre.js?v=1"></script>
+<script src="../photos.js?v=1"></script>
 <script>
 /* Le nombre d'invités donne la surface, puis les tentes : environ 1 m² par personne, 1,5 m² avec des tables rondes */
 (() => {

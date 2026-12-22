@@ -8,204 +8,285 @@
   --fond: #0077ad;
   --bord: #8cc8e4;
   --ciel: #e6f4fc;
+  --trait: #b5d3e2;
+  /* La règle de tout le site : une marge, trois colonnes, un écart, une forme de photo (4:3) */
+  --cote: clamp(1.25rem, 4vw, 4rem);
+  --marge: max(var(--cote), (100% - 100rem) / 2);
+  --ecart: 1.5rem;
   --sortie: cubic-bezier(0.23, 1, 0.32, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { margin: 0; background: #e6f4fc; color: var(--encre); font: 400 1rem/1.5 'Schibsted Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-h1, h2, p, ul { margin: 0; }
+body { margin: 0; background: #fff; color: var(--encre); font: 400 1.0625rem/1.5 'Schibsted Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
 ::selection { background: var(--jaune); color: var(--encre); }
-h2 { font-size: clamp(2rem, 1.5rem + 1.4vw, 2.8125rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+/* Trois tailles de texte en tout : h1, h2, h3. Le titre d'une page est le seul en MuseoModerno. */
+h1 { font-family: 'MuseoModerno', 'Schibsted Grotesk', sans-serif; font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.625rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+h3, .carte__nom { font-size: 1.25rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
-.col { width: min(100% - 2.5rem, 75rem); margin-inline: auto; }
-.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.25rem; border-radius: 3px; background: var(--jaune); color: var(--encre); font-weight: 700; line-height: 1.2; text-decoration: none; transition: background-color 140ms, scale 140ms var(--sortie); }
+.accueil :focus-visible, .contact :focus-visible { outline-color: var(--jaune); }
+.accueil .tete :focus-visible { outline-color: var(--bleu); }
+.col { width: min(100% - 2 * var(--cote), 100rem); margin-inline: auto; }
+/* Le jaune plein : seulement le bouton qui mène à la demande de prix */
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.5rem; border-radius: 3px; background: var(--jaune); color: var(--encre); font-weight: 700; line-height: 1.2; text-decoration: none; transition: background-color 140ms, scale 140ms var(--sortie); }
 .bouton:active { scale: 0.97; }
 @media (hover: hover) and (pointer: fine) { .bouton:hover { background: var(--jaune-clair); } }
+.suite { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.suite:hover { text-decoration-thickness: 2px; }
+/* Les flèches et les boutons secondaires : un simple trait */
+.fleches button, .passer button, .plus { border: 1px solid var(--trait); border-radius: 3px; transition: border-color 140ms, scale 140ms var(--sortie); }
+.fleches button, .passer button { flex: none; display: grid; place-items: center; width: 52px; height: 52px; }
+.fleches button:active, .passer button:active:not(:disabled), .plus:active { scale: 0.97; }
+.fleches svg, .passer svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+@media (hover: hover) and (pointer: fine) { .fleches button:hover, .passer button:hover:not(:disabled), .plus:hover { border-color: var(--encre); } }
 
-/* ---------- Accueil ---------- */
+/* ---------- En-tête ---------- */
 .accueil { display: flex; flex-direction: column; min-height: 100svh; background: var(--fond); color: #fff; overflow: clip; }
-.tete { display: flex; align-items: center; gap: 1.75rem; padding: 0.625rem 2.5vw; background: #fff; color: var(--encre); font-size: 0.9375rem; font-weight: 600; }
+.accueil--page { min-height: 0; }
+.tete { display: flex; align-items: center; gap: 1.75rem; padding: 0.625rem var(--marge); background: #fff; color: var(--encre); font-size: 0.9375rem; font-weight: 600; }
 .tete__logo { margin-right: auto; }
 .tete__logo img { display: block; width: 108px; height: auto; }
-.tete a:not(.tete__logo) { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
-.tete .tete__tel { font-size: 1.0625rem; font-weight: 800; }
-.une { display: grid; position: relative; flex: 1; grid-template-columns: minmax(0, 1fr); }
-.une h1 span { display: block; }
-.une h1 { font-family: 'MuseoModerno', 'Schibsted Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
-.une h1 span:first-child { color: #fff; }
-.une h1 span:last-child { color: #fec500; }
-.une p { font-size: clamp(1rem, 0.85rem + 0.3vw, 1.25rem); font-weight: 500; line-height: 1.4; }
+.tete a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
+.tete .tete__tel { font-weight: 700; }
+
+/* ---------- L'ouverture de l'accueil ---------- */
+.une { position: relative; flex: 1; display: grid; }
+.une h1 span { display: block; white-space: nowrap; }
+.une h1 span + span { color: var(--jaune); }
+.une p { font-size: clamp(1.0625rem, 0.9rem + 0.4vw, 1.25rem); font-weight: 500; line-height: 1.4; }
 .une p span { display: block; }
-.une .bouton { min-height: 56px; padding-inline: 1.75rem; font-size: 1.125rem; justify-self: start; }
+.une .bouton { justify-self: start; }
 /* Deux images superposées : le décor ton sur ton dans le bleu du site (--fond), et la tente détourée en couleur.
    La photo d'origine fait 1600 px de large : au-delà de ces tailles, elle devient floue. */
 .decoupe { --haut: min(94vw, 42svh); position: absolute; left: 50%; bottom: 0; height: var(--haut); aspect-ratio: 1600 / 1000; transform: translateX(-55.4%); }
 .decoupe img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .decoupe__couleur { mask: linear-gradient(100deg, #000 45%, transparent 62%) 0 0 / 270% 100% no-repeat; transition: mask-position 1.9s cubic-bezier(0.45, 0, 0.15, 1) 250ms; }
 .decoupe__couleur.attend { mask-position: 100% 0; transition: none; }
-
-/* Téléphone et tablette debout */
 .une h1 { font-size: min(18.5vw, 9rem); }
-.une--1 { align-content: space-between; gap: 1.5rem; padding-top: 1.75rem; }
-.une__mots { display: grid; gap: 1.25rem; padding-inline: 1.25rem; }
-.une--1 { align-content: start; padding-bottom: calc(min(94vw, 42svh) * 0.84); overflow: clip; }
+.une__mots { position: relative; z-index: 1; display: grid; gap: 1.25rem; padding-inline: var(--marge); }
+.une--1 { align-content: start; padding-top: 1.75rem; padding-bottom: calc(min(94vw, 42svh) * 0.84); overflow: clip; }
 @media (min-width: 40rem) and (max-aspect-ratio: 1 / 1) { .une--1 .decoupe { --haut: 55svh; } }
-.une--1 .une__mots { position: relative; z-index: 1; }
 @media (max-width: 21rem) { .une--1 p { font-size: 0.9375rem; } }
-@media (max-width: 43.99rem) {
-  .tete { padding-inline: 1.25rem; }
-}
-/* Écran plus large que haut */
 @media (min-width: 40rem) and (min-aspect-ratio: 1 / 1) {
-  .accueil { height: 100svh; min-height: 20rem; }
-  .une__mots { align-content: center; gap: clamp(1rem, 4svh, 2.25rem); padding-inline: 2.5vw; }
-  /* Le titre à gauche, la tente à droite ; le lac se fond derrière le titre */
+  .accueil:not(.accueil--page) { height: 100svh; min-height: 20rem; }
   .une--1 { grid-template-columns: 1fr; align-content: stretch; padding: 0; }
-  .une--1 .une__mots { padding-bottom: 4svh; }
-  .une--1 h1 { font-size: min(9.2vw, 25svh); }
+  .une__mots { align-content: center; gap: clamp(0.75rem, 3.6svh, 2rem); padding-bottom: 4svh; }
+  .une--1 h1 { font-size: min(8.6vw, 24svh, 9rem); }
   .une--1 .decoupe { --haut: min(47vw, 106svh - 68px); left: auto; right: -2.4vw; transform: none; }
 }
-@media (max-height: 30rem) and (min-aspect-ratio: 1 / 1) { .une .bouton { min-height: 44px; font-size: 1rem; } .une p { font-size: 1rem; } .une--1 h1 { font-size: min(8vw, 17svh); } .une__mots { gap: 0.75rem; } }
+@media (max-height: 30rem) and (min-aspect-ratio: 1 / 1) { .une .bouton { min-height: 44px; } .une p { font-size: 1rem; } .une--1 h1 { font-size: min(8vw, 17svh); } }
 
-/* ---------- Tailles ---------- */
-.tailles { position: relative; background: #d9edf8; overflow: clip; }
-.tailles__in { width: min(100% - 2.5rem, 75rem); margin-inline: auto; padding-block: 4rem; text-align: center; }
-.scene { position: relative; margin-inline: calc((100vw - 100%) / -2); -webkit-user-select: none; user-select: none; }
-.tente3d { display: block; width: 100%; height: min(86vw, 30rem); touch-action: pan-y; cursor: grab; }
-.tente3d:active { cursor: grabbing; }
-.cote { position: absolute; left: 0; top: 0; font-size: clamp(1.25rem, 0.9rem + 1vw, 2rem); font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; pointer-events: none; }
-.passer { display: flex; align-items: center; justify-content: center; gap: clamp(0.5rem, 3vw, 2.5rem); }
-.passer button { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 3px; background: var(--jaune); color: #06283a; transition: background-color 140ms; }
-.passer button:hover { background: var(--jaune-clair); }
-.passer button:disabled { opacity: 0.3; cursor: default; }
-.passer svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; }
-.passer p { width: min(34rem, 56vw); font-size: clamp(2.25rem, 1.2rem + 5vw, 6rem); font-weight: 700; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
-.tailles .bouton { margin-top: 2rem; }
-.tailles details { margin-top: 0.75rem; }
-.tailles summary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 600; cursor: pointer; list-style: none; }
-.tailles summary::-webkit-details-marker { display: none; }
-.tailles summary:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-.tailles summary svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; transition: transform 160ms; }
-.tailles [open] summary svg { transform: rotate(180deg); }
-.tailles details p { max-width: 32rem; margin-inline: auto; line-height: 1.5; text-wrap: balance; }
-@media (min-width: 60rem) { .tente3d { height: clamp(26rem, 54svh, 40rem); } }
-.tailles .scene { margin-block: -1.5rem 0; }
-
-.bandeau { padding-block: 5rem; background: var(--jaune); }
-.bandeau .col { display: grid; gap: 1.5rem; }
-.bandeau h2 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.04em; }
-.bandeau h2 span { display: block; }
-.bandeau p { max-width: 24rem; font-size: 1.125rem; font-weight: 500; line-height: 1.45; text-wrap: balance; }
-@media (min-width: 64rem) { .bandeau .col { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; } .bandeau p { max-width: 17rem; padding-bottom: 0.375rem; } }
-
-/* ---------- Achat : la tente en 3D prend la couleur et le logo du visiteur ---------- */
-.achat { padding-block: clamp(4rem, 7vw, 6rem); background: var(--fond); color: #fff; overflow: clip; }
-.achat :focus-visible { outline-color: var(--jaune); }
-.achat h2 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.75rem); line-height: 1; letter-spacing: -0.045em; }
-.achat__essai { display: grid; gap: 1.5rem; }
-.achat__mots { display: grid; gap: 1.25rem; align-content: start; }
-.achat__mots p { max-width: 29rem; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
-.achat__scene { position: relative; margin: -1.5rem -1.25rem -0.5rem; -webkit-user-select: none; user-select: none; }
-.achat__reglages { display: grid; gap: 1.125rem; align-content: start; justify-items: start; font-size: 0.9375rem; }
-.achat__reglages .champ { width: min(100%, 24rem); }
-.achat .choix span { gap: 0.5rem; }
-.achat .choix i { width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgb(6 40 58 / 0.35); }
-.logo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
-.logo label { position: relative; }
-.logo input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.logo label span, .logo button { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-weight: 700; }
-.logo label span { padding-inline: 1rem; border: 2px solid #fff; border-radius: 3px; }
-.logo input:hover + span { background: #fff; color: var(--encre); }
-.logo input:focus-visible + span { outline: 3px solid var(--jaune); outline-offset: 2px; }
-.logo button { text-decoration: underline; text-underline-offset: 0.25em; }
-.logo button[hidden] { display: none; }
-.logo p { flex-basis: 100%; font-weight: 500; }
-.logo p:empty { display: none; }
-.modeles { display: grid; gap: 1.75rem 0.5rem; margin: clamp(3rem, 6vw, 5rem) 0 0; padding: 0; list-style: none; }
-.modeles img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.modeles h3 { margin: 0.875rem 0 0.125rem; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.03em; }
-.modeles p { line-height: 1.4; }
-@media (min-width: 44rem) { .modeles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 60rem) {
-  .achat__essai { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: 2rem; }
-  .achat__scene { grid-area: 1 / 2 / span 2 / 3; align-self: center; margin: 0 -3rem 0 0; }
-  .achat__scene .tente3d { height: clamp(28rem, 44vw, 40rem); }
+/* ---------- L'ouverture des cinq pages : la même partout ----------
+   Titre, phrase, bouton et tente au même endroit et à la même taille, quelle que soit la page. */
+.ouverture { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; }
+.ouverture__mots { position: relative; z-index: 1; display: grid; justify-items: start; align-content: start; gap: 1.125rem; padding: 2rem var(--marge) 0; }
+.ouverture h1 { font-size: min(10vw, 4.5rem); white-space: nowrap; }
+.ouverture p { min-height: 2.8em; max-width: 21rem; font-size: clamp(1.0625rem, 0.9rem + 0.4vw, 1.25rem); font-weight: 500; line-height: 1.4; text-wrap: balance; }
+.ouverture__photo { width: min(112vw, 44rem); aspect-ratio: 1.62; margin: -0.5rem 0 0 50%; translate: -50%; }
+.ouverture__photo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; scale: var(--taille, 1); transform-origin: 50% 100%; } /* --taille : les tentes ont la même grandeur d'une photo à l'autre */
+@media (min-width: 40rem) and (min-aspect-ratio: 1 / 1) {
+  .ouverture { height: var(--h); --h: clamp(20rem, 36vw, 36rem); }
+  .ouverture__mots { gap: clamp(0.875rem, 1.6vw, 1.5rem); padding-top: calc(var(--h) * 0.24); }
+  .ouverture h1 { font-size: min(4.9vw, 5.25rem); }
+  .ouverture__photo { position: absolute; right: var(--marge); bottom: 0; width: min(47vw, 45rem); height: 94%; aspect-ratio: auto; margin: 0; translate: none; }
 }
 
-/* ---------- Déjà montées : un album dont on tourne les pages ---------- */
-.album { padding-block: 5rem; background: #fff; overflow: clip; touch-action: pan-y pinch-zoom; }
-.album__tete { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
-.groupes { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 1.25rem; }
-.groupes:empty { display: none; }
-.groupes button { min-height: 44px; padding: 0 1rem; border-radius: 3px; background: var(--ciel); color: #06283a; font-weight: 700; transition: background-color 140ms; }
-.groupes button:hover { background: #d0e8f6; }
-.groupes [aria-pressed='true'], .groupes [aria-pressed='true']:hover { background: var(--jaune); }
-.fleches { display: flex; flex: none; gap: 2px; }
+/* ---------- Les sections ---------- */
+.bloc { padding-block: clamp(3.5rem, 6.4vw, 6rem); }
+.bloc + .bloc:not(.bloc--ciel) { padding-top: 0; }
+.bloc--ciel + .bloc:not(.bloc--ciel) { padding-top: clamp(3.5rem, 6.4vw, 6rem); }
+.bloc--ciel { background: var(--ciel); } /* le bleu pâle : là où le visiteur choisit quelque chose */
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 3px; object-fit: cover; }
+.grille { display: grid; gap: 2rem var(--ecart); }
+h2 + .grille { margin-top: clamp(1.75rem, 2.6vw, 2.5rem); }
+.carte { min-width: 0; margin: 0; }
+.carte h3, .carte__nom { display: block; margin-top: 0.875rem; }
+.carte p, .carte__quoi { display: block; max-width: 24rem; color: var(--doux); line-height: 1.45; text-wrap: pretty; }
+.grille--texte h3 { margin: 0 0 0.25rem; }
+.grille--texte p { max-width: 24rem; color: var(--doux); }
+@media (max-width: 47.99rem) { .grille--deux { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; } .grille--deux .carte__nom, .grille--deux h3 { margin-top: 0.625rem; font-size: 1.0625rem; } }
+@media (min-width: 48rem) { .grille { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--ecart); } }
+
+/* Une colonne pour le titre, deux pour ce qu'on regarde. « suite » : ce qu'on fait ensuite, sous le titre. */
+.duo { display: grid; grid-template-areas: 'titre' 'visuel' 'suite'; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.duo__titre { grid-area: titre; }
+.duo__titre p { max-width: 24rem; margin-top: 0.75rem; color: var(--doux); text-wrap: pretty; }
+.duo__visuel { grid-area: visuel; min-width: 0; }
+.duo__suite { grid-area: suite; }
+@media (min-width: 56rem) { .duo { grid-template-areas: 'titre visuel visuel' 'suite visuel visuel'; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 1.75rem var(--ecart); } .duo__titre { padding-right: 1rem; } }
+
+/* ---------- Accueil : une phrase et les cinq rubriques, six cases égales ---------- */
+.portes__liste { display: contents; }
+.porte a { display: block; text-decoration: none; }
+.porte .carte__nom { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.porte svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; transition: translate 200ms var(--sortie); }
+@media (hover: hover) and (pointer: fine) { .porte a:hover svg { translate: 4px 0; } .porte a:hover .carte__nom span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; } }
+.portes__mots p { max-width: 22rem; margin-top: 0.75rem; color: var(--doux); }
+@media (max-width: 47.99rem) {
+  .portes { gap: 1.25rem; }
+  .portes__mots { margin-bottom: 0.5rem; }
+  .porte a { display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: center; column-gap: 1rem; }
+  .porte .carte__nom { margin: 0; }
+  .porte__mots { display: block; }
+}
+
+/* ---------- Accueil : la taille de la tente ---------- */
+.tailles { overflow: clip; }
+.scene { position: relative; -webkit-user-select: none; user-select: none; }
+.tente3d { display: block; width: 100%; height: min(66vw, 24rem); touch-action: pan-y; cursor: grab; }
+.tente3d:active { cursor: grabbing; }
+.cote { position: absolute; left: 0; top: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; pointer-events: none; }
+.tailles .scene { margin-bottom: 1rem; }
+@media (min-width: 56rem) { .tailles .tente3d { height: clamp(22rem, 28vw, 30rem); } .tailles .scene { margin-block: -2.5rem -3rem; } }
+.passer { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; max-width: 22rem; }
+.passer button:disabled { opacity: 0.35; cursor: default; }
+.passer p { font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.625rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; white-space: nowrap; }
+.tailles .bouton { margin-top: 1.5rem; }
+details { margin-top: 0.75rem; }
+summary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+summary svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform 160ms; }
+[open] > summary svg { transform: rotate(180deg); }
+.tailles details p { max-width: 24rem; color: var(--doux); }
+
+/* ---------- L'album de l'accueil : un livre dont on tourne les pages ---------- */
+.album { overflow: clip; touch-action: pan-y pinch-zoom; }
+.groupes { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.groupes button { position: relative; min-height: 44px; color: var(--doux); font-weight: 600; text-align: left; transition: color 140ms; }
+.groupes button::after { content: ''; position: absolute; inset: auto 0 5px; height: 3px; background: var(--jaune); scale: 0 1; transform-origin: 0 50%; transition: scale 200ms var(--sortie); }
+.groupes [aria-pressed='true'] { color: var(--encre); }
+.groupes [aria-pressed='true']::after { scale: 1 1; }
+@media (hover: hover) and (pointer: fine) { .groupes button:hover { color: var(--encre); } }
+.fleches { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
 .fleches[hidden] { display: none; }
-.fleches button { display: grid; place-items: center; width: 56px; height: 56px; background: var(--jaune); color: var(--encre); transition: background-color 140ms; }
-.fleches button:hover { background: var(--jaune-clair); }
-.fleches svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; }
-.livre { position: relative; width: min(100% - 2.5rem, 90rem, max(148svh, 44rem)); aspect-ratio: 8 / 3.5; margin: 1.5rem auto 0; perspective: 2800px; cursor: pointer; }
-.page { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; width: 50%; height: 100%; margin: 0; padding: 1.6%; background: #fff; box-shadow: 0 14px 34px rgb(0 50 77 / 0.18); }
+@media (min-width: 56rem) { .groupes { display: grid; justify-items: start; } }
+.livre { position: relative; aspect-ratio: 8 / 3.6; perspective: 2800px; cursor: pointer; }
+.page { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; width: 50%; height: 100%; margin: 0; padding: 1.6%; background: #fff; color: var(--encre); box-shadow: 0 1px 2px rgb(0 50 77 / 0.12), 0 10px 28px rgb(0 50 77 / 0.1); }
 .page--droite { left: 50%; }
 .page img { flex: 1; min-height: 0; width: 100%; object-fit: cover; }
-.page figcaption { position: relative; padding: 0.875rem 0 0; font-size: clamp(0.875rem, 1.2vw, 1.125rem); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.page b { margin-right: 0.5rem; font-size: clamp(1.125rem, 1.6vw, 1.5rem); letter-spacing: -0.025em; }
+.page figcaption { padding: 0.75rem 0 0; color: var(--doux); font-size: 1rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page b { margin-right: 0.375rem; color: var(--encre); font-size: 1.125rem; letter-spacing: -0.015em; }
 /* le pli au milieu */
-.page::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgb(0 50 77 / 0.2), transparent 7%); }
-.page--droite::after, .feuille .page:first-child::after { background: linear-gradient(90deg, rgb(0 50 77 / 0.2), transparent 7%); }
+.page::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgb(0 50 77 / 0.12), transparent 6%); }
+.page--droite::after, .feuille .page:first-child::after { background: linear-gradient(90deg, rgb(0 50 77 / 0.12), transparent 6%); }
 .feuille { position: absolute; z-index: 2; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; pointer-events: none; }
 .feuille[hidden] { display: none; }
 .feuille .page { width: 100%; padding: 3.2%; backface-visibility: hidden; box-shadow: none; }
 .feuille .page:last-child { transform: rotateY(180deg); }
 .lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (max-width: 70rem) {
-  .livre { aspect-ratio: 8 / 3.8; }
-  .page b { display: block; }
-}
 @media (max-width: 47.99rem) {
-  .album { padding-block: 3.5rem; }
-  .livre { width: 100%; aspect-ratio: auto; margin-top: 1rem; }
-  .page--gauche { position: relative; width: 100%; height: auto; padding: 1.25rem; box-shadow: none; }
-  .page--gauche img { flex: none; aspect-ratio: 4 / 3; }
-  .page--gauche figcaption { white-space: normal; min-height: 4.5rem; } .page--gauche b { display: block; font-size: 1.5rem; }
+  .livre { aspect-ratio: auto; }
+  .page--gauche { position: relative; width: 100%; height: auto; padding: 0; box-shadow: none; }
+  .page--gauche img { flex: none; aspect-ratio: 4 / 3; border-radius: 3px; }
+  .page--gauche figcaption { min-height: 3rem; }
+  .page--gauche:empty { min-height: calc((100vw - 2.5rem) * 0.75 + 3rem); }
   .page--droite, .feuille { display: none; }
   .page--gauche::after { content: none; }
 }
 
+/* ---------- Les photos d'une page : trois, puis toutes sur demande ---------- */
+.photos .carte:empty::before { content: ''; display: block; aspect-ratio: 4 / 3; margin-bottom: 4rem; border-radius: 3px; background: var(--ciel); }
+.photos .carte:focus { outline: none; }
+.plus { min-height: 52px; margin-top: 2rem; padding: 0 1.5rem; font-weight: 700; }
+.plus[hidden] { display: none; }
+
 /* ---------- Références ---------- */
-.refs { padding-block: 5rem; }
-.refs p { margin-top: 0.75rem; font-size: 1.125rem; line-height: 1.5; text-wrap: balance; }
-.refs ul { display: grid; gap: 0.75rem 2rem; margin-top: 2rem; padding: 0; list-style: none; font-size: 1.25rem; font-weight: 500; line-height: 1.35; }
-@media (min-width: 48rem) { .refs ul { grid-template-columns: repeat(3, 1fr); gap: 1.25rem 2rem; } }
+.refs { font-size: 1.25rem; font-weight: 500; line-height: 1.35; display: grid; gap: 0.75rem var(--ecart); }
+@media (min-width: 40rem) { .refs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem var(--ecart); } }
+
+/* ---------- Mariages et fêtes : le nombre d'invités donne la taille de la tente ---------- */
+.invites__compte { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; }
+.invites__n { margin-right: 0.125em; font-size: clamp(3.5rem, 2.6rem + 3vw, 5.5rem); line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.invites input[type='range'] { display: block; width: 100%; height: 52px; margin: 0.5rem 0 1rem; background: none; cursor: grab; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+.invites input[type='range']:active { cursor: grabbing; }
+.invites ::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--trait); }
+.invites ::-moz-range-track { height: 4px; border-radius: 2px; background: var(--trait); }
+.invites ::-webkit-slider-thumb { width: 32px; height: 32px; margin-top: -14px; border: 0; border-radius: 50%; background: var(--bleu); -webkit-appearance: none; appearance: none; }
+.invites ::-moz-range-thumb { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--bleu); }
+.invites output { display: block; margin-top: 1.75rem; }
+.invites__tente { display: block; min-height: 1.3em; font-size: 1.25rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
+.invites__surface { display: block; margin-top: 0.25rem; color: var(--doux); }
+@media (max-width: 47.99rem) { .invites__tente { min-height: 2.6em; } }
+
+/* ---------- Compléments : on coche ce qu'il faut ---------- */
+.choisir ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
+@media (min-width: 48rem) { .choisir ul { gap: 2.5rem var(--ecart); } }
+.choisir label { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.875rem 0.75rem; cursor: pointer; }
+.choisir input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choisir .photo { grid-column: 1 / -1; }
+.choisir i { display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border: 2px solid var(--bleu); border-radius: 3px; background: #fff; color: #fff; transition: background-color 140ms; }
+.choisir i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3.5; opacity: 0; transition: opacity 140ms; }
+.choisir input:checked ~ i { background: var(--bleu); }
+.choisir input:checked ~ i svg { opacity: 1; }
+.choisir input:checked ~ .photo { outline: 3px solid var(--bleu); outline-offset: 3px; }
+.choisir input:focus-visible ~ i { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.choisir label > span { margin: 0; color: var(--doux); font-weight: 400; line-height: 1.4; }
+.choisir b { display: block; color: var(--encre); font-size: 1.25rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
+.choisir__envoi p { margin-bottom: 1.25rem; font-weight: 600; min-height: 1.5em; }
+@media (hover: hover) and (pointer: fine) { .choisir label:hover i { background: var(--trait); } .choisir label:hover input:checked ~ i { background: var(--bleu); } }
+@media (max-width: 47.99rem) { .choisir b { font-size: 1.0625rem; } .choisir label > span { font-size: 0.9375rem; } }
+@media (min-width: 56rem) { .choisir .duo__suite { position: sticky; top: 2rem; align-self: start; } }
+
+/* ---------- Achat : le nom, la couleur et le logo sur la tente ---------- */
+.accueil--page .tente3d { height: 100%; }
+@media (min-width: 40rem) and (min-aspect-ratio: 1 / 1) { .achat .ouverture__photo { bottom: 5%; height: 90%; } }
+.reglages { position: relative; padding-block: 1.5rem 2rem; font-size: 0.9375rem; }
+.reglages .col { display: grid; gap: 1.25rem var(--ecart); align-items: start; }
+@media (min-width: 56rem) { .reglages .col { grid-template-columns: repeat(3, minmax(0, 1fr)); } .reglages { padding-block: 0 2.25rem; } }
+.couleurs { display: flex; flex-wrap: wrap; gap: 0 1.125rem; }
+.couleurs label { position: relative; }
+.couleurs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.couleurs span { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; margin: 0; font-weight: 600; }
+.couleurs i { width: 24px; height: 24px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5); transition: box-shadow 140ms; }
+.couleurs input:checked + span i { box-shadow: 0 0 0 3px var(--fond), 0 0 0 5px #fff; }
+.couleurs input:focus-visible + span { outline: 3px solid var(--jaune); outline-offset: 2px; }
+.logo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.logo > b { flex-basis: 100%; margin-bottom: 0.375rem; font-weight: 600; line-height: 1.3; }
+.logo label { position: relative; }
+.logo input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.logo label span, .logo button { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-weight: 700; }
+.logo label span { padding-inline: 1rem; border: 1px solid var(--bord); border-radius: 3px; }
+.logo input:hover + span { border-color: #fff; }
+.logo input:focus-visible + span { outline: 3px solid var(--jaune); outline-offset: 2px; }
+.logo button { text-decoration: underline; text-underline-offset: 0.25em; }
+.logo button[hidden] { display: none; }
+.logo p { flex-basis: 100%; margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.4; }
+.logo p:empty { display: none; }
 
 /* ---------- Contact ---------- */
 .contact { background: var(--fond); color: #fff; }
-.contact :focus-visible { outline-color: var(--jaune); }
-.contact__in { display: grid; gap: 3rem; padding-block: 5.5rem; }
-.contact__tel { display: inline-block; margin-top: 0.75rem; color: var(--jaune); font-size: clamp(2rem, 1.5rem + 1.4vw, 2.8125rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; text-decoration: none; }
-.contact__tel:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
-.contact__infos { display: grid; gap: 0.5rem; margin-top: 1.75rem; font-size: 0.9375rem; line-height: 1.4; }
-.contact__infos a { text-underline-offset: 0.25em; }
-.contact__infos a:hover { color: var(--jaune); }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9375rem 0.75rem; font-size: 0.9375rem; }
+.contact__in { padding-block: clamp(3.5rem, 6.4vw, 6rem); }
+.contact__tel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.75rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; text-decoration: none; }
+.contact__tel:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.contact__infos { display: grid; justify-items: start; font-size: 1rem; }
+.contact .contact__infos p { margin: 0; color: #fff; }
+.contact__infos a { display: inline-flex; align-items: center; min-height: 40px; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem var(--ecart); font-size: 0.9375rem; }
 form > * { grid-column: 1 / -1; min-width: 0; }
-@media (min-width: 30rem) { form > .moitie { grid-column: span 1; } }
-fieldset { margin: 0; padding: 0; border: 0; }
+@media (min-width: 40rem) { form > .moitie { grid-column: span 1; } }
+@media (min-width: 80rem) { form > .moitie--large { grid-column: span 1; } }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font-weight: 600; line-height: 1.3; }
-.choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.choix { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .choix label { position: relative; }
 .choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.choix span { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 0.875rem; border: 1px solid var(--bord); border-radius: 3px; background: var(--bleu-fonce); font-weight: 700; }
+.choix span { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 0.875rem; border: 1px solid var(--bord); border-radius: 3px; font-weight: 600; transition: background-color 140ms, border-color 140ms; }
 .choix input:hover + span { border-color: #fff; }
-.choix input:checked + span { border-color: var(--jaune); background: var(--jaune); color: var(--encre); }
-.choix input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
-.champ input, .champ textarea { display: block; width: 100%; min-height: 44px; padding: 0.5rem 0.75rem; border: 0; border-radius: 3px; background: #fff; color: var(--encre); font-size: 1rem; }
-.champ textarea { min-height: 5rem; resize: vertical; }
+.choix input:checked + span { border-color: #fff; background: #fff; color: var(--encre); }
+.choix input:focus-visible + span { outline: 3px solid var(--jaune); outline-offset: 2px; }
+.bloc--ciel .choix span { border-color: var(--trait); background: #fff; }
+.bloc--ciel .choix input:hover + span { border-color: var(--bleu); }
+.bloc--ciel .choix input:checked + span { border-color: var(--bleu); background: var(--bleu); color: #fff; }
+.bloc--ciel .choix input:focus-visible + span { outline-color: var(--bleu); }
+.champ input, .champ textarea { display: block; width: 100%; min-height: 48px; padding: 0.5rem 0.75rem; border: 0; border-radius: 3px; background: #fff; color: var(--encre); font-size: 1rem; }
+.champ textarea { min-height: 6rem; resize: vertical; }
 /* Date et lieu : une seule case en deux parties. Toucher la partie date, n'importe où, ouvre le calendrier. */
 .date-lieu { display: grid; border-radius: 3px; background: #fff; color: var(--encre); }
 .date-lieu label { display: flex; align-items: center; min-width: 0; padding-left: 0.75rem; }
@@ -219,211 +300,31 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
 .date-lieu ::-webkit-calendar-picker-indicator { display: none; }
 .date-lieu label:first-child, .date-lieu [type='date'] { cursor: pointer; }
 @media (min-width: 30rem) {
-  .date-lieu { grid-template-columns: 11rem minmax(0, 1fr); }
+  .date-lieu { grid-template-columns: 10.5rem minmax(0, 1fr); }
   .date-lieu label + label { border-top: 0; border-left: 1px solid #c3d0d6; }
 }
-/* Sur téléphone, les quatre sols en deux lignes de deux */
-@media (max-width: 29.99rem) {
-  .choix--sol { display: grid; grid-template-columns: 1fr 1fr; }
-  .choix--sol span { justify-content: center; }
-}
 [data-location][hidden], [data-meubles][hidden] { display: none; }
-/* Les questions oui / non */
-.questions { display: grid; gap: 0.5rem; }
+/* Le sol, l'accès et les besoins : utiles pour le prix, mais repliés tant qu'on n'en a pas besoin */
+.precisions { margin: 0; }
+.precisions summary { font-size: 1rem; }
+.precisions__in { display: grid; gap: 1.25rem; padding-top: 0.75rem; }
+.questions { display: grid; gap: 0.5rem var(--ecart); }
 .question { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .question p { font-weight: 600; line-height: 1.3; text-wrap: balance; }
-.question .choix { flex: none; flex-wrap: nowrap; }
-.question .choix span { justify-content: center; min-width: 3.75rem; }
-.envoi { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
-.envoi .bouton { min-height: 45px; padding-inline: 1.5rem; }
+.question .choix { flex: none; flex-wrap: nowrap; gap: 0.25rem; }
+.question .choix span { justify-content: center; min-width: 3.5rem; }
+@media (min-width: 64rem) { .questions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.envoi { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
 .envoi p { font-size: 1rem; font-weight: 600; }
 .piege { position: absolute; left: -100vw; }
-.pied { padding-block: 0 2rem; font-size: 0.9375rem; }
-@media (min-width: 56rem) {
-  .contact__in { grid-template-columns: minmax(0, 1fr) minmax(0, 35rem); }
-}
-@media (min-width: 56rem) and (pointer: fine) {
-  .choix span { min-height: 36px; }
-  .champ input { min-height: 40px; }
-}
-
-/* ---------- L'ouverture de chaque page : la tente détourée, posée dans le bleu ----------
-   Comme sur l'accueil : le décor passe dans le bleu du site, ce qui est sous la tente reste en couleur.
-   --large et --droite placent la scène ; elle n'est jamais affichée plus grande que la photo d'origine. */
-.ouverture { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); color: #fff; overflow: clip; }
-.ouverture__mots { position: relative; z-index: 1; display: grid; justify-items: start; gap: 1.25rem; padding: 1.75rem 1.25rem 0; }
-.ouverture h1, .achat h1, .porte__nom, .liste__nom { font-family: 'MuseoModerno', 'Schibsted Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
-.ouverture h1 { font-size: min(var(--corps-m, 11.6vw), 9rem); }
-.ouverture h1 span, .achat h1 span { display: block; }
-.ouverture h1 span + span, .achat h1 span + span { color: var(--jaune); }
-.ouverture p { max-width: 24rem; font-size: clamp(1.0625rem, 0.9rem + 0.4vw, 1.25rem); font-weight: 500; line-height: 1.4; text-wrap: balance; }
-.ouverture .bouton { min-height: 56px; padding-inline: 1.75rem; font-size: 1.125rem; }
-.ouverture__photo { display: block; width: var(--large-m); margin: var(--monte-m, -6vw) 0 0 var(--gauche-m); }
-.ouverture__photo img { display: block; width: 100%; height: auto; }
-.accueil--page { height: auto; min-height: 0; }
-@media (min-width: 40rem) and (min-aspect-ratio: 1 / 1) {
-  .ouverture { --h: clamp(20rem, 90svh - 64px, var(--haute, 41vw)); height: var(--h); }
-  .ouverture__mots { align-content: center; gap: clamp(1rem, 4svh, 2.25rem); padding: 0 2.5vw 4svh; }
-  .ouverture h1 { font-size: min(var(--corps), var(--h) * var(--part, 0.24)); white-space: nowrap; }
-  .ouverture p { max-width: 27vw; }
-  .ouverture__photo { position: absolute; right: var(--droite); bottom: 0; width: min(var(--large), var(--h) * var(--forme)); margin: 0; }
-  /* Une scène en longueur : le titre passe au-dessus, d'un seul tenant */
-  .ouverture--longue .ouverture__mots { grid-template-rows: auto 1fr auto; align-content: stretch; gap: 1.25rem; height: 100%; padding: 2svh 2.5vw 4.5svh; }
-  .ouverture--longue p { align-self: end; }
-}
-
-/* ---------- Les portes de l'accueil : la photo, son haut fondu dans le bleu ---------- */
-.ciel__photo { position: relative; display: block; overflow: hidden; isolation: isolate; background: var(--fond); }
-.ciel__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--cadre, 50% 50%); }
-.ciel__photo::before, .ciel__photo::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.ciel__photo::before { background: linear-gradient(#0d84ba, #8ccbe8 24%, #fff 46%); mix-blend-mode: multiply; }
-.ciel__photo::after { background: linear-gradient(var(--fond), rgb(0 119 173 / 0.7) 12%, rgb(0 119 173 / 0) 36%); }
-
-/* ---------- Les portes : une rubrique, une photo, une page ---------- */
-.portes { display: grid; margin: 0; padding: 0; background: var(--fond); list-style: none; }
-.porte { container-type: inline-size; }
-.porte a { position: relative; display: block; height: 100%; min-height: max(16rem, 72cqi); color: #fff; text-decoration: none; overflow: hidden; }
-/* La photo commence sous le nom : le texte reste sur le bleu */
-.porte .ciel__photo { position: absolute; inset: 3rem 0 0; }
-.porte img { transition: scale 500ms var(--sortie); }
-.porte__mots { position: relative; z-index: 2; display: grid; gap: 0.25rem; padding: 1.125rem 1.25rem; }
-.porte__nom { font-size: min(10.4cqi, 4.5rem); white-space: nowrap; }
-.porte__quoi { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
-.porte__va { position: absolute; right: 0; bottom: 0; z-index: 2; display: grid; place-items: center; width: 56px; height: 56px; background: var(--jaune); color: var(--encre); transition: background-color 140ms; }
-.porte__va svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; transition: translate 200ms var(--sortie); }
-.porte a:focus-visible { outline: 4px solid var(--jaune); outline-offset: -4px; }
-@media (hover: hover) and (pointer: fine) {
-  .porte a:hover img { scale: 1.035; }
-  .porte a:hover .porte__va { background: #fff; }
-  .porte a:hover .porte__va svg { translate: 4px 0; }
-}
-@media (min-width: 52rem) {
-  .portes { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: clamp(22rem, 38vw, 40rem) clamp(18rem, 28vw, 30rem); }
-  .porte { grid-column: span 4; }
-  .porte:nth-child(1) { grid-column: span 7; }
-  .porte:nth-child(2) { grid-column: span 5; }
-  .porte a { min-height: 0; }
-  .porte .ciel__photo { top: clamp(2.5rem, 4.5vw, 5rem); }
-  .porte__mots { padding: 1.5rem clamp(1.25rem, 2.5vw, 3rem); }
-  .porte__nom { font-size: min(10.4cqi, 5.5rem); }
-  .porte:nth-child(n + 3) .porte__nom { font-size: min(12.5cqi, 4.5rem); }
-}
-
-/* ---------- Pages : ce qu'elles partagent ---------- */
-.bloc { padding-block: clamp(4rem, 8vw, 7rem); }
-.grand { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.04em; }
-.suite { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-.photo { display: block; width: 100%; height: auto; object-fit: cover; }
-
-/* Une photo, le texte en face. Les photos d'archives font 640 px : elles restent à cette taille.
-   « face--grande » : une photo assez grande pour toucher le bord de l'écran */
-.face { background: #fff; }
-.face__in { display: grid; gap: 2rem; }
-.face__mots { display: grid; align-content: center; justify-items: start; gap: 1.5rem; }
-.face__mots > p { max-width: 30rem; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
-.face img { aspect-ratio: 4 / 3; }
-.face dl { display: grid; gap: 1.25rem; margin: 0.5rem 0 0; }
-.face dt { font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; }
-.face dd { max-width: 26rem; margin: 0.25rem 0 0; font-size: 1.0625rem; line-height: 1.45; }
-.face--grande { display: grid; }
-.face--grande .face__mots { padding: 3rem 1.25rem 4rem; }
-@media (min-width: 56rem) {
-  .face__in { grid-template-columns: minmax(0, 33rem) minmax(0, 1fr); align-items: center; gap: clamp(2.5rem, 6vw, 6rem); }
-  .face--grande { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .face--grande img { height: 100%; min-height: 34rem; max-height: 48rem; aspect-ratio: auto; }
-  .face--grande .face__mots { padding: 4rem max(2.5vw, calc((100vw - 75rem) / 2)) 4rem clamp(2rem, 4.5vw, 4.5rem); }
-  .face--inverse { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .face--inverse .face__mots { order: -1; padding: 4rem clamp(2rem, 4.5vw, 4.5rem) 4rem max(2.5vw, calc((100vw - 75rem) / 2)); }
-}
-
-/* ---------- Manifestations : les noms d'abord, la photo suit ---------- */
-.liste { margin: 2rem 0 0; padding: 0; list-style: none; }
-.liste__nom { display: block; }
-.liste img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 55.99rem) {
-  .liste { display: flex; gap: 0.75rem; margin-inline: -1.25rem; padding-inline: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
-  .liste::-webkit-scrollbar { display: none; }
-  .liste li { flex: 0 0 min(82%, 26rem); scroll-snap-align: start; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.75rem; }
-  .liste__photo { aspect-ratio: 4 / 3; }
-  .liste__nom { font-size: 1.625rem; text-align: left; }
-}
-@media (min-width: 56rem) {
-  .liste { position: relative; display: grid; align-content: space-between; min-height: min(24.75rem, 34vw); margin-top: 3rem; }
-  .liste__nom { position: relative; width: 50%; padding-block: 0.5rem; color: #537f97; font-size: clamp(1.625rem, 2.9vw, 2.75rem); text-align: left; transition: color 160ms; }
-  .liste .la .liste__nom { color: var(--encre); }
-  .liste__photo { position: absolute; top: 0; right: 0; width: min(33rem, 46%); aspect-ratio: 4 / 3; opacity: 0; transition: opacity 240ms ease; pointer-events: none; }
-  .liste .la .liste__photo { opacity: 1; z-index: 1; }
-}
-
-/* ---------- Mariages et fêtes ---------- */
-.trois { display: grid; gap: 2rem 0.5rem; margin-top: 2.5rem; }
-.trois figure { margin: 0; }
-.trois img { aspect-ratio: 4 / 3; }
-.trois figcaption, .etapes p { padding-top: 0.875rem; font-size: 1.0625rem; line-height: 1.45; }
-.trois b, .etapes h3 { display: block; margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
-@media (min-width: 56rem) {
-  .trois { grid-template-columns: minmax(0, 33rem) minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: 1.5rem; margin-top: 3.5rem; }
-}
-/* Le nombre d'invités donne la taille de la tente */
-.invites { background: var(--jaune); }
-.invites__in { display: grid; gap: 2.5rem; }
-.invites .grand { margin-bottom: 1.75rem; }
-.invites input[type='range'] { display: block; width: 100%; height: 56px; margin: 0 0 1.5rem; background: none; cursor: grab; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
-.invites input[type='range']:active { cursor: grabbing; }
-.invites ::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--encre); }
-.invites ::-moz-range-track { height: 6px; border-radius: 3px; background: var(--encre); }
-.invites ::-webkit-slider-thumb { width: 36px; height: 52px; margin-top: -23px; border: 0; border-radius: 3px; background: var(--bleu); -webkit-appearance: none; appearance: none; }
-.invites ::-moz-range-thumb { width: 36px; height: 52px; border: 0; border-radius: 3px; background: var(--bleu); }
-.invites .choix span { border-color: var(--encre); background: none; }
-.invites .choix input:hover + span { border-color: var(--encre); background: var(--jaune-clair); }
-.invites .choix input:checked + span { border-color: var(--encre); background: var(--encre); color: #fff; }
-.invites .choix input:focus-visible + span, .invites :focus-visible { outline-color: var(--encre); }
-.invites output { display: block; }
-.invites__n { display: block; font: 700 clamp(6rem, 17vw, 15rem) / 0.86 'MuseoModerno', 'Schibsted Grotesk', sans-serif; letter-spacing: -0.05em; margin-left: -0.04em; font-variant-numeric: tabular-nums; }
-.invites__tente { display: block; margin-top: 1rem; font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
-.invites__surface { display: block; margin: 0.375rem 0 1.5rem; font-size: 1.0625rem; }
-.invites .bouton { background: var(--encre); color: #fff; min-height: 56px; padding-inline: 1.75rem; font-size: 1.125rem; }
-.invites .bouton:hover { background: var(--bleu-fonce); }
-@media (min-width: 56rem) { .invites__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 5rem; } .invites__tente { min-height: 2.4em; } }
-
-/* ---------- Chantiers : trois étapes qui montent ---------- */
-.etapes { display: grid; gap: 2.5rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
-.etapes h3 { padding-top: 1rem; }
-.etapes p { padding-top: 0.375rem; max-width: 24rem; text-wrap: pretty; }
-.etapes img { aspect-ratio: 4 / 3; }
-@media (min-width: 56rem) {
-  .chantier__tete { max-width: 46rem; }
-  .etapes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: -2rem; }
-  .etapes li:nth-child(1) { margin-top: 13rem; }
-  .etapes li:nth-child(2) { margin-top: 6.5rem; }
-}
-
-/* ---------- Compléments : on coche sur la photo ---------- */
-.choisir { background: #d9edf8; }
-.choisir__tete { display: grid; gap: 0.75rem; }
-.choisir__tete p { font-size: 1.125rem; }
-.choisir ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 2rem 0 0; padding: 0 0.5rem; list-style: none; }
-.choisir label { position: relative; display: flex; flex-direction: column; height: 100%; background: #fff; cursor: pointer; }
-.choisir input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.choisir img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
-.choisir label > span { display: block; flex: 1; margin: 0; padding: 0.875rem 1rem 1.125rem; font-weight: 500; line-height: 1.35; transition: background-color 160ms; }
-.choisir b { display: block; margin-bottom: 0.125rem; font: 700 clamp(1.375rem, 1rem + 1.5vw, 2.25rem) / 1.15 'MuseoModerno', 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; }
-.choisir i { position: absolute; top: 0; right: 0; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; background: #fff; color: var(--bleu); transition: background-color 160ms, color 160ms; }
-.choisir i svg { grid-area: 1 / 1; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; transition: opacity 160ms, scale 200ms var(--sortie); }
-.choisir i svg:last-child { opacity: 0; scale: 0.8; }
-.choisir input:checked ~ i { background: var(--jaune); color: var(--encre); }
-.choisir input:checked ~ i svg:first-child { opacity: 0; scale: 0.8; }
-.choisir input:checked ~ i svg:last-child { opacity: 1; scale: 1; }
-.choisir input:checked ~ span { background: var(--jaune); }
-.choisir input:focus-visible ~ span { outline: 3px solid var(--bleu); outline-offset: -3px; }
-.choisir__envoi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 2rem; }
-.choisir__envoi p { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; }
-.choisir .bouton { min-height: 56px; padding-inline: 1.75rem; font-size: 1.125rem; }
-@media (hover: hover) and (pointer: fine) { .choisir label:hover i { background: var(--jaune); color: var(--encre); } }
-@media (min-width: 56rem) { .choisir ul { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 3rem; } .choisir img { aspect-ratio: 5 / 6; } .choisir label > span { padding: 1.125rem 1.375rem 1.5rem; } }
+.pied { padding-bottom: 1.5rem; font-size: 0.9375rem; }
+.pied .col { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.3); }
+.pied__liens { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.pied__liens a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.pied__liens a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 
 /* ---------- Le menu du téléphone ---------- */
-.tete__menu { display: none; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.875rem; border-radius: 3px; background: var(--jaune); font-weight: 700; }
+.tete__menu { display: none; align-items: center; min-height: 44px; padding: 0 0.875rem; border: 1px solid var(--trait); border-radius: 3px; font-weight: 700; }
 .menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--fond); color: #fff; opacity: 1; translate: 0 0; transition: opacity 200ms var(--sortie), translate 240ms var(--sortie); }
 .menu[open] { display: flex; flex-direction: column; }
 @starting-style { .menu[open] { opacity: 0; translate: 0 -1rem; } }
@@ -443,41 +344,10 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
 .tete a.tete__page[aria-current]::after { scale: 1 1; }
 @media (hover: hover) and (pointer: fine) { .tete a.tete__page:hover::after { scale: 1 1; } }
 
-/* ---------- D'une page à l'autre : la photo touchée s'agrandit et devient l'ouverture ---------- */
+/* ---------- D'une page à l'autre : un simple fondu, l'en-tête ne bouge pas ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .tete { view-transition-name: tete; }
-  .ciel__photo, .ouverture__photo { view-transition-class: photo; }
-  .ouverture__mots, .achat__mots { view-transition-name: mots; } /* le titre passe devant la photo qui grandit */
-  ::view-transition-group(*) { animation-duration: 460ms; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; }
-  ::view-transition-image-pair(.photo) { overflow: clip; }
-  ::view-transition-old(.photo), ::view-transition-new(.photo) { height: 100%; object-fit: cover; }
-  ::view-transition-new(mots) { animation-duration: 260ms; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }
 }
-
-/* ---------- Achat : la page s'ouvre sur la tente à votre nom ---------- */
-.accueil--achat { min-height: 0; }
-.achat { padding-block: 1.75rem 3rem; }
-.achat h1 { font-size: min(17.5vw, 9rem, 28svh); }
-.achat__mots p { text-wrap: balance; }
-.modeles { margin-top: 2.5rem; }
-@media (min-width: 60rem) {
-  .achat { flex: 1; padding: 2svh 2.5vw 4.5svh; }
-  .achat .col { width: 100%; }
-  .achat__essai { grid-template: auto auto 1fr / minmax(20rem, 32rem) minmax(0, 1fr); row-gap: clamp(1rem, 2.6svh, 1.5rem); min-height: clamp(34rem, 90svh - 64px - 6.5svh, 60vw); }
-  .achat__mots { display: contents; }
-  .achat h1 { grid-area: 1 / 1; font-size: min(7.4vw, 15svh); white-space: nowrap; }
-  .achat__mots p { grid-area: 2 / 1; }
-  .achat__reglages { grid-area: 3 / 1; }
-  .achat__scene { grid-area: 1 / 2 / 4 / 3; align-self: end; margin: 0 -2.5vw -2svh 0; }
-  .achat__scene .tente3d { height: clamp(32rem, 82svh, 58vw); }
-}
-
-/* L'album garde sa place en attendant ses photos : le formulaire ne bouge pas sous le doigt */
-@media (max-width: 47.99rem) { .page--gauche:empty { min-height: calc((100vw - 2.5rem) * 0.75 + 7rem); } }
-
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }
-.pied__liens { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.pied__liens a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 0.3em; }
-.pied .col { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.35); }

@@ -10,7 +10,7 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=MuseoModerno:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script type="speculationrules">{"prerender": [{"where": {"selector_matches": ".porte a, .tete__page"}, "eagerness": "moderate"}]}</script>
 </head>
 <body>
@@ -45,86 +45,57 @@
 </header>
 
 <main>
-  <nav aria-label="Rubriques">
-    <ul class="portes">
-      <li class="porte"><a href="manifestations/">
-        <span class="ciel__photo" style="view-transition-name: manifestations"><img src="photos/ciel-manifestations.webp" width="900" height="675" alt="" style="--cadre: 50% 62%"></span>
-        <span class="porte__mots"><span class="porte__nom">Manifestations</span><span class="porte__quoi">Courses, tournois, concerts, marchés</span></span>
-        <span class="porte__va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
-      </a></li>
-      <li class="porte"><a href="mariages-et-fetes/">
-        <span class="ciel__photo" style="view-transition-name: mariages-et-fetes"><img src="photos/ciel-fetes-m.webp" width="900" height="675" alt="" style="--cadre: 70% 60%"></span>
-        <span class="porte__mots"><span class="porte__nom">Mariages et fêtes</span><span class="porte__quoi">Au jardin, sur la terrasse</span></span>
-        <span class="porte__va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
-      </a></li>
-      <li class="porte"><a href="chantiers/">
-        <span class="ciel__photo" style="view-transition-name: chantiers"><img src="photos/ciel-chantiers-m.webp" width="900" height="675" alt="" style="--cadre: 66% 60%"></span>
-        <span class="porte__mots"><span class="porte__nom">Chantiers</span><span class="porte__quoi">Première pierre, bouquet, inauguration</span></span>
-        <span class="porte__va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
-      </a></li>
-      <li class="porte"><a href="complements/">
-        <span class="ciel__photo" style="view-transition-name: complements"><img src="photos/ciel-complements-m.webp" width="900" height="675" alt="" style="--cadre: 70% 100%"></span>
-        <span class="porte__mots"><span class="porte__nom">Compléments</span><span class="porte__quoi">Chauffage, tables, chaises, bancs</span></span>
-        <span class="porte__va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
-      </a></li>
-      <li class="porte"><a href="achat/">
-        <span class="ciel__photo" style="view-transition-name: achat"><img src="photos/ciel-achat.webp" width="900" height="675" alt="" style="--cadre: 50% 40%"></span>
-        <span class="porte__mots"><span class="porte__nom">Achat</span><span class="porte__quoi">Votre tente, avec votre logo</span></span>
-        <span class="porte__va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
-      </a></li>
+  <nav class="bloc" aria-label="Rubriques"><div class="col grille portes">
+    <div class="portes__mots"><h2>Vous profitez, on s’occupe de la tente.</h2><p>Livraison, montage, démontage et nettoyage.</p></div>
+    <ul class="portes__liste" role="list">
+      <li class="porte"><a href="manifestations/"><img class="photo" src="photos/ciel-manifestations.webp" width="1920" height="1440" loading="lazy" alt=""><span class="porte__mots"><span class="carte__nom"><span>Manifestations</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="carte__quoi">Courses, tournois, concerts, marchés</span></span></a></li>
+      <li class="porte"><a href="mariages-et-fetes/"><img class="photo" src="photos/ciel-fetes-m.webp" width="900" height="675" loading="lazy" alt=""><span class="porte__mots"><span class="carte__nom"><span>Mariages et fêtes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="carte__quoi">Au jardin, sur la terrasse</span></span></a></li>
+      <li class="porte"><a href="chantiers/"><img class="photo" src="photos/ciel-chantiers-m.webp" width="900" height="672" loading="lazy" alt=""><span class="porte__mots"><span class="carte__nom"><span>Chantiers</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="carte__quoi">Première pierre, bouquet, inauguration</span></span></a></li>
+      <li class="porte"><a href="complements/"><img class="photo" src="photos/ciel-complements-m.webp" width="900" height="675" loading="lazy" alt=""><span class="porte__mots"><span class="carte__nom"><span>Compléments</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="carte__quoi">Chauffage, tables, chaises, bancs</span></span></a></li>
+      <li class="porte"><a href="achat/"><img class="photo" src="photos/ciel-achat.webp" width="1000" height="719" loading="lazy" alt=""><span class="porte__mots"><span class="carte__nom"><span>Achat</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="carte__quoi">Votre tente, avec votre logo</span></span></a></li>
     </ul>
-  </nav>
+  </div></nav>
 
-  <section class="tailles" id="tailles" aria-labelledby="tailles-titre">
-    <div class="tailles__in">
-      <h2 id="tailles-titre">Quelle taille de tente&nbsp;?</h2>
-      <div class="scene">
-        <canvas class="tente3d" role="img" aria-label="La tente en trois dimensions, elle tourne lentement sur elle-même."></canvas>
-        <span class="cote" aria-hidden="true"></span><span class="cote" aria-hidden="true"></span>
-      </div>
+  <section class="bloc bloc--ciel tailles" id="tailles" aria-labelledby="tailles-titre"><div class="col duo">
+    <div class="duo__titre"><h2 id="tailles-titre">Quelle taille de tente&nbsp;?</h2></div>
+    <div class="duo__visuel scene">
+      <canvas class="tente3d" role="img" aria-label="La tente en trois dimensions, elle tourne lentement sur elle-même."></canvas>
+      <span class="cote" aria-hidden="true"></span><span class="cote" aria-hidden="true"></span>
+    </div>
+    <div class="duo__suite">
       <div class="passer">
         <button type="button" data-passe="-1" aria-label="Tente plus petite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <p aria-live="polite"></p>
         <button type="button" data-passe="1" aria-label="Tente plus grande"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="tailles__bas">
-        <a class="bouton" href="#contact">Demander un prix</a>
-        <details>
+      <a class="bouton" href="#contact">Demander un prix</a>
+      <details>
           <summary>Combien de personnes par tente&nbsp;?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
           <p>Environ 1&nbsp;m² par personne assise à table, ou 1,5&nbsp;m² avec des tables rondes. C’est approximatif, tout dépend de vos tables.</p>
         </details>
-      </div>
     </div>
-  </section>
-
-  <section class="bandeau"><div class="col">
-    <h2><span>Vous profitez,</span> <span>on s’occupe de la tente.</span></h2>
-    <p>Livraison, montage, démontage et nettoyage.</p>
   </div></section>
 
-  <section class="album" id="photos" aria-labelledby="album-titre">
-    <div class="col">
-      <div class="album__tete">
-        <h2 id="album-titre">Nos tentes en photos</h2>
-        <div class="fleches">
-          <button type="button" data-pas="-1" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" data-pas="1" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-      </div>
-      <div class="groupes" role="group" aria-label="Choisir un groupe de photos"></div>
-    </div>
-    <div class="livre">
+  <section class="bloc album" id="photos" aria-labelledby="album-titre"><div class="col duo">
+    <div class="duo__titre"><h2 id="album-titre">Nos tentes en photos</h2></div>
+    <div class="duo__visuel livre">
       <figure class="page page--gauche"></figure>
       <figure class="page page--droite"></figure>
       <div class="feuille" hidden aria-hidden="true"><figure class="page"></figure><figure class="page"></figure></div>
     </div>
-    <p class="lu" aria-live="polite"></p>
-  </section>
+    <div class="duo__suite">
+      <div class="groupes" role="group" aria-label="Choisir un groupe de photos"></div>
+      <div class="fleches">
+        <button type="button" data-pas="-1" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" data-pas="1" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="lu" aria-live="polite"></p>
+    </div>
+  </div></section>
 
-  <section class="refs col" aria-labelledby="refs-titre">
-    <h2 id="refs-titre">Ils nous font confiance</h2>
-    <p>En voici quelques-uns, parmi beaucoup d’autres.</p>
-    <ul>
+  <section class="bloc" aria-labelledby="refs-titre"><div class="col duo">
+    <div class="duo__titre"><h2 id="refs-titre">Ils nous font confiance</h2><p>En voici quelques-uns, parmi beaucoup d’autres.</p></div>
+    <ul class="duo__visuel refs">
       <li>20 km de Lausanne</li>
       <li>Marathon de Lausanne</li>
       <li>Triathlon de Lausanne</li>
@@ -132,14 +103,14 @@
       <li>Nestlé</li>
       <li>CIO</li>
     </ul>
-  </section>
+  </div></section>
 </main>
 
 <footer class="contact" id="contact"><noscript><p class="col">Appelez-nous au 079 503 52 84 ou écrivez à info@eventente.ch.</p></noscript></footer>
 
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 <script src="../photos/groupes.js"></script>
-<script src="livre.js?v=1"></script>
+<script src="livre.js?v=2"></script>
 <script>
 /* ---------- Quelle taille de tente ? ---------- */
 (() => {

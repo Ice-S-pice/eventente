@@ -1,7 +1,4 @@
-/* L'album dont on tourne les pages. La liste des photos est dans photos/album.js : la page « gestion » la met à jour.
-   <section class="album"> : tous les groupes, un bouton chacun.
-   <section class="album" data-groupe="fetes" data-deja="depart01 depart18"> : un seul groupe, sans les photos que la page montre déjà ;
-   sans autre photo, l'album reste caché. */
+/* L'album de l'accueil, dont on tourne les pages : tous les groupes, un bouton chacun. */
 (() => {
   let TOUTES = [], PHOTOS = [], groupes = [], groupe = ''; // PHOTOS : celles du groupe ouvert
   const album = document.querySelector('.album');
@@ -12,19 +9,18 @@
   const [recto, verso] = feuille.children;
   const petit = matchMedia('(max-width: 47.99rem)');
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
-  const adresse = (f) => (f.fichier.startsWith('blob:') ? f.fichier : `${RACINE}../${f.fichier}`);
   const photosDe = (id) => TOUTES.filter((f) => f.groupe === id);
   const voisin = (s) => groupes[(groupes.findIndex((g) => g.id === groupe) + s + groupes.length) % groupes.length].id;
   const net = (texte) => String(texte ?? '').replace(/[&<>"]/g, (s) => `&#${s.charCodeAt(0)};`);
   // Après la dernière photo d'un nombre impair, la page de droite reste blanche
   const contenu = (f) => {
     if (!f) return '';
-    return `<img src="${adresse(f)}" alt="${net(f.description || f.titre)}"${f.cadrage ? ` style="object-position: ${net(f.cadrage)}"` : ''}><figcaption><b>${net(f.titre)}</b> ${net(f.detail)}</figcaption>`;
+    return `<img src="${adressePhoto(f)}" alt="${net(f.description || f.titre)}"${f.cadrage ? ` style="object-position: ${net(f.cadrage)}"` : ''}><figcaption><b>${net(f.titre)}</b> ${net(f.detail)}</figcaption>`;
   };
   const garde = new Map(); // photos déjà chargées, pour qu'aucune page ne tourne à vide
   const charger = (f) => {
     if (!f) return null;
-    if (!garde.has(f)) { const i = new Image(); i.src = adresse(f); garde.set(f, i.decode().catch(() => {})); }
+    if (!garde.has(f)) { const i = new Image(); i.src = adressePhoto(f); garde.set(f, i.decode().catch(() => {})); }
     return garde.get(f);
   };
   let p = 0, demande = 0, animation = null;
@@ -92,11 +88,9 @@
   }
   petit.addEventListener('change', poserPages);
 
-  function demarrer() {
+  function demarrer(liste) {
     const noms = window.GROUPES ?? [{ id: '', nom: '' }];
-    TOUTES = (window.ALBUM ?? []).map((f) => (noms.some((g) => g.id === f.groupe) ? f : { ...f, groupe: noms[0].id }));
-    const { groupe: seul, deja = '' } = album.dataset;
-    if (seul) TOUTES = TOUTES.filter((f) => f.groupe === seul && !deja.split(' ').includes(f.id));
+    TOUTES = liste;
     // Sans photo, pas d'album vide
     album.hidden = !TOUTES.length;
     document.querySelectorAll('a[href="#photos"]').forEach((a) => { a.hidden = !TOUTES.length; });
@@ -113,13 +107,5 @@
     poserPages();
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); PHOTOS.slice(2, 4).forEach(charger); } }, { rootMargin: '400px' }).observe(livre);
   }
-  if (window.ALBUM) demarrer();
-  else {
-    const liste = document.createElement('script');
-    liste.src = `${RACINE}../photos/album.js?${Date.now()}`; // toujours la liste du moment
-    // Photos d'essai de la page « gestion » : seulement dans le navigateur qui les a faites
-    const essai = async () => { if (localStorage.getItem('eventente-essai')) { await import(`${RACINE}../gestion/essai.js?v=3`); await window.Essai.montrer(); } };
-    liste.onload = liste.onerror = () => essai().catch(() => {}).then(demarrer);
-    document.head.append(liste);
-  }
+  chargerAlbum().then(demarrer);
 })();

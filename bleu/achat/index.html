@@ -10,10 +10,10 @@
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=MuseoModerno:wght@700&display=swap">
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body>
-<header class="accueil accueil--achat">
+<header class="accueil accueil--page">
   <nav class="tete" aria-label="Menu">
     <a class="tete__logo" href="../" aria-label="Eventente Michot, accueil"><img src="../logo.png" alt="" width="349" height="125"></a>
     <a class="tete__page" href="../manifestations/">Manifestations</a>
@@ -24,70 +24,56 @@
     <a class="tete__tel" href="tel:+41795035284">079 503 52 84</a>
     <button class="tete__menu" type="button" aria-haspopup="dialog">Menu</button>
   </nav>
-  <div class="achat" style="view-transition-name: achat"><div class="col">
-    <div class="achat__essai">
-      <div class="achat__mots">
-        <h1><span>Achat</span> <span>de tentes</span></h1>
-        <p>Neuves et imprimées à votre logo. Essayez avec votre nom.</p>
-      </div>
-      <div class="achat__scene"><canvas class="tente3d" role="img" aria-label="Aperçu en trois dimensions de la tente à votre nom, elle tourne lentement sur elle-même."></canvas></div>
-      <div class="achat__reglages">
-        <label class="champ"><span>Votre nom sur la tente</span><input id="achat-nom" maxlength="24" autocomplete="organization" placeholder="Votre logo"></label>
-        <fieldset>
-          <legend>Couleur</legend>
-          <div class="choix choix--sol">
-            <label><input type="radio" name="toile" value="blanche" data-toile="#ffffff" data-encre="#0077ad"><span><i style="--c:#fff"></i>Blanc</span></label>
-            <label><input type="radio" name="toile" value="jaune" data-toile="#ffc400" data-encre="#06283a" checked><span><i style="--c:#ffc400"></i>Jaune</span></label>
-            <label><input type="radio" name="toile" value="rouge" data-toile="#d3121f" data-encre="#ffffff"><span><i style="--c:#d3121f"></i>Rouge</span></label>
-            <label><input type="radio" name="toile" value="bleue" data-toile="#0b3f8f" data-encre="#ffffff"><span><i style="--c:#0b3f8f"></i>Bleu</span></label>
-          </div>
-        </fieldset>
-        <div class="logo">
-          <label><input type="file" id="achat-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span>Essayer avec mon logo</span></label>
-          <button type="button" hidden>Retirer le logo</button>
-          <p role="status"></p>
-        </div>
-        <a class="bouton" href="#contact" data-projet="Achat">Demander un prix</a>
-      </div>
+  <div class="achat">
+    <div class="ouverture">
+      <div class="ouverture__mots"><h1>Achat de tentes</h1><p>Neuves et imprimées à votre logo. Essayez avec votre nom.</p><a class="bouton" href="#contact" data-projet="Achat">Demander un prix</a></div>
+      <div class="ouverture__photo"><canvas class="tente3d" role="img" aria-label="Aperçu en trois dimensions de la tente à votre nom, elle tourne lentement sur elle-même."></canvas></div>
     </div>
-  </div></div>
+    <div class="reglages"><div class="col">
+      <label class="champ"><span>Votre nom sur la tente</span><input id="achat-nom" maxlength="24" autocomplete="organization" placeholder="Votre logo"></label>
+      <fieldset>
+        <legend>Couleur</legend>
+        <div class="couleurs">
+          <label><input type="radio" name="toile" value="blanche" data-toile="#ffffff" data-encre="#0077ad"><span><i style="--c:#fff"></i>Blanc</span></label>
+          <label><input type="radio" name="toile" value="jaune" data-toile="#ffc400" data-encre="#06283a" checked><span><i style="--c:#ffc400"></i>Jaune</span></label>
+          <label><input type="radio" name="toile" value="rouge" data-toile="#d3121f" data-encre="#ffffff"><span><i style="--c:#d3121f"></i>Rouge</span></label>
+          <label><input type="radio" name="toile" value="bleue" data-toile="#0b3f8f" data-encre="#ffffff"><span><i style="--c:#0b3f8f"></i>Bleu</span></label>
+        </div>
+      </fieldset>
+      <div class="logo">
+        <b>Logo</b>
+        <label><input type="file" id="achat-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span>Essayer avec mon logo</span></label>
+        <button type="button" hidden>Retirer le logo</button>
+        <p role="status"></p>
+      </div>
+    </div></div>
+  </div>
 </header>
 
 <main>
-  <section class="bloc" style="background: #fff"><div class="col">
-    <h2 class="grand">Trois formes de tentes.</h2>
-    <ul class="modeles">
-      <li><img class="photo" src="../photos/pliante-rouge.webp" width="1000" height="663" loading="lazy" alt="Tente pliante rouge au logo du journal 24 heures, au bord d’une piste."><h3>Pliante</h3><p>De 2 × 2 à 6 × 6 m.</p></li>
-      <li><img class="photo" src="../photos/ciel-achat.webp" width="1000" height="719" loading="lazy" alt="Tente étoile blanche avec un logo imprimé, sur une pelouse."><h3>Étoile</h3><p>9, 13 ou 17 m de diamètre.</p></li>
-      <li><img class="photo" src="../photos/gonflable.webp" width="1000" height="745" loading="lazy" alt="Tente gonflable rouge au-dessus d’un comptoir d’accueil."><h3>Gonflable</h3><p>De 3 × 3 à 6 × 6 m.</p></li>
+  <section class="bloc" aria-labelledby="formes-titre"><div class="col">
+    <h2 id="formes-titre">Trois formes de tentes.</h2>
+    <ul class="grille">
+      <li class="carte"><img class="photo" src="../photos/pliante-rouge.webp" width="1000" height="663" loading="lazy" alt="Tente pliante rouge au logo du journal 24 heures, au bord d’une piste."><h3>Pliante</h3><p>De 2 × 2 à 6 × 6 m.</p></li>
+      <li class="carte"><img class="photo" src="../photos/ciel-achat.webp" width="1000" height="719" loading="lazy" alt="Tente étoile blanche avec un logo imprimé, sur une pelouse."><h3>Étoile</h3><p>9, 13 ou 17 m de diamètre.</p></li>
+      <li class="carte"><img class="photo" src="../photos/gonflable.webp" width="1000" height="745" loading="lazy" alt="Tente gonflable rouge au-dessus d’un comptoir d’accueil."><h3>Gonflable</h3><p>De 3 × 3 à 6 × 6 m.</p></li>
     </ul>
   </div></section>
 
-  <section class="album" id="photos" data-groupe="achat" data-deja="depart24 depart25 depart26" hidden aria-labelledby="album-titre">
-    <div class="col">
-      <div class="album__tete">
-        <h2 id="album-titre">D’autres photos</h2>
-        <div class="fleches">
-          <button type="button" data-pas="-1" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" data-pas="1" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-      </div>
-      <div class="groupes" role="group" aria-label="Choisir un groupe de photos"></div>
-    </div>
-    <div class="livre">
-      <figure class="page page--gauche"></figure>
-      <figure class="page page--droite"></figure>
-      <div class="feuille" hidden aria-hidden="true"><figure class="page"></figure><figure class="page"></figure></div>
-    </div>
-    <p class="lu" aria-live="polite"></p>
-  </section>
+  <section class="bloc photos" id="photos" data-groupe="achat" data-deja="depart24 depart25 depart26" hidden aria-labelledby="photos-titre"><div class="col">
+    <h2 id="photos-titre">D’autres photos</h2>
+    <ul class="grille">
+      
+    </ul>
+    <button class="plus" type="button" hidden>Voir toutes les photos</button>
+  </div></section>
 </main>
 
 <footer class="contact" id="contact" data-pour="Achat"><noscript><p class="col">Appelez-nous au 079 503 52 84 ou écrivez à info@eventente.ch.</p></noscript></footer>
 
-<script src="../site.js?v=2"></script>
+<script src="../site.js?v=3"></script>
 <script src="../../photos/groupes.js"></script>
-<script src="../livre.js?v=1"></script>
+<script src="../photos.js?v=1"></script>
 <script>
 /* ---------- Achat : le nom, la couleur et le logo sur la tente ---------- */
 (() => {
