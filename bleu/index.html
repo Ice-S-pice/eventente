@@ -390,6 +390,14 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
           <p id="q-eclairage">Besoin d’éclairage</p>
           <div class="choix"><label><input type="radio" name="eclairage" value="Oui"><span>Oui</span></label><label><input type="radio" name="eclairage" value="Non"><span>Non</span></label></div>
         </div>
+        <div class="question" role="radiogroup" aria-labelledby="q-chauffage">
+          <p id="q-chauffage">Besoin de chauffage</p>
+          <div class="choix"><label><input type="radio" name="chauffage" value="Oui"><span>Oui</span></label><label><input type="radio" name="chauffage" value="Non"><span>Non</span></label></div>
+        </div>
+        <div class="question" role="radiogroup" aria-labelledby="q-mobilier">
+          <p id="q-mobilier">Besoin de mobilier</p>
+          <div class="choix"><label><input type="radio" name="mobilier" value="Oui"><span>Oui</span></label><label><input type="radio" name="mobilier" value="Non"><span>Non</span></label></div>
+        </div>
       </div>
       <label class="champ"><span>Remarque</span><textarea name="message" rows="3" maxlength="4000"></textarea></label>
       <label class="piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
@@ -4824,14 +4832,34 @@ three/build/three.module.js:
   }
 })();
 
-/* ---------- Formulaire : envoyer.php envoie l'e-mail. Sans serveur (fichier ouvert sur un ordinateur), la messagerie s'ouvre. ---------- */
+/* ---------- Formulaire : la demande part par e-mail à info@eventente.ch, par le service Web3Forms ---------- */
 (() => {
+  // La clé reçue de web3forms.com. Elle est faite pour être visible dans la page : elle ne permet que d'écrire à info@eventente.ch.
+  // Sans clé, la messagerie du visiteur s'ouvre avec la demande déjà écrite.
+  const CLE = '';
   const form = document.querySelector('form'), bouton = form.querySelector('[type=submit]'), etat = form.querySelector('[role=status]');
-  function messagerie(d) {
+  function lire(d) {
     const v = (n) => (d.get(n) ?? '').trim();
     const date = v('date').split('-').reverse().join('.');
-    const lignes = [['Date', date], ['Lieu', v('lieu')], ['Type de sol', v('sol')], ['Planter des piquets', v('planter')], ['Accès en camionnette', v('camionnette')], ['Éclairage', v('eclairage')], ['Nom', v('nom')], ['Téléphone', v('telephone')], ['E-mail', v('email')]].filter(([, x]) => x).map(([n, x]) => `${n} : ${x}`);
-    location.href = `mailto:info@eventente.ch?subject=${encodeURIComponent(['Demande de prix', date].filter(Boolean).join(', '))}&body=${encodeURIComponent(`Bonjour,\n\n${lignes.join('\n')}\n\n${v('message')}`)}`;
+    return {
+      sujet: ['Demande de prix', date].filter(Boolean).join(', '),
+      champs: [['Nom', v('nom')], ['Téléphone', v('telephone')], ['E-mail', v('email')], ['Date', date], ['Lieu', v('lieu')], ['Type de sol', v('sol')], ['Planter des piquets', v('planter')], ['Accès en camionnette', v('camionnette')], ['Besoin d’éclairage', v('eclairage')], ['Besoin de chauffage', v('chauffage')], ['Besoin de mobilier', v('mobilier')], ['Remarque', v('message')]].filter(([, x]) => x),
+    };
+  }
+  function messagerie({ sujet, champs }) {
+    const texte = `Bonjour,\r\n\r\n${champs.map(([n, x]) => `${n} : ${x}`).join('\r\n')}`;
+    location.href = `mailto:info@eventente.ch?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(texte)}`;
+  }
+  async function envoyer({ sujet, champs }) {
+    // « email » (et non « E-mail ») : Répondre écrit alors directement au client
+    const corps = { access_key: CLE, subject: sujet, from_name: 'Site Eventente', ...Object.fromEntries(champs.map(([n, x]) => [n === 'E-mail' ? 'email' : n, x])) };
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(corps),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!r.ok || !(await r.json()).success) throw new Error();
   }
   // La date : pas avant aujourd'hui, et en gris tant qu'elle n'est pas choisie
   const quand = form.elements.date, griser = () => quand.classList.toggle('vide', !quand.value);
@@ -4842,13 +4870,17 @@ three/build/three.module.js:
   griser();
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const d = new FormData(form);
-    etat.textContent = 'Version d’essai : rien n’est envoyé.'; return;
+    const d = new FormData(form), demande = lire(d);
+    if (!CLE) {
+      messagerie(demande);
+      etat.textContent = 'Votre messagerie s’ouvre, il reste à envoyer l’e-mail. Sinon, appelez-nous au 079 503 52 84.';
+      return;
+    }
     bouton.disabled = true;
     etat.textContent = 'Envoi…';
     try {
-      const r = await fetch('envoyer.php', { method: 'POST', body: d });
-      if (!r.ok || (await r.text()).trim() !== 'ok') throw new Error();
+      if (d.get('site_web')) throw new Error(); // case cachée remplie : c'est un robot
+      await envoyer(demande);
       form.reset();
       etat.textContent = 'Merci, votre demande est envoyée.';
     } catch {
