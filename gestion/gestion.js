@@ -1,7 +1,8 @@
 /* Gestion des photos de l'album « Déjà montées ».
    Il n'y a pas de serveur : la page lit et écrit directement dans le dépôt GitHub du site,
    avec la clé que l'utilisateur colle. Chaque « Mettre en ligne » fait un seul commit sur main,
-   puis GitHub Pages republie le site. */
+   puis GitHub Pages republie le site.
+   Sans clé, la page s'ouvre en mode essai : tout marche, mais reste dans ce navigateur (essai.js). */
 (() => {
   'use strict';
   const API = 'https://api.github.com';
@@ -13,9 +14,11 @@
 
   const $ = (id) => document.getElementById(id);
   const entree = $('entree'), gestion = $('gestion'), liste = $('photos'), barre = $('barre'), etat = $('etat');
-  const annuler = $('annuler'), publier = $('publier'), sortir = $('sortir'), refus = $('refus');
+  const annuler = $('annuler'), publier = $('publier'), sortir = $('sortir'), avecCle = $('avec-cle'), refus = $('refus');
 
   let cle = '';
+  let essai = false;     // sans clé : rien ne part sur GitHub
+  let images = new Map(); // photos ajoutées pendant un essai, par id
   let texteEnLigne = ''; // photos/album.js tel que lu : sert à voir si quelqu'un d'autre l'a changé
   let enLigne = [];      // les photos publiées
   let photos = [];       // les photos à l'écran : { f, enlevee, nouveau, vue, el }
@@ -56,20 +59,40 @@
   const memoire = (quoi) => { try { return quoi(); } catch { return null; } }; // navigation privée : stockage parfois refusé
   function oublier() { memoire(() => localStorage.removeItem(RANGEMENT)); memoire(() => sessionStorage.removeItem(RANGEMENT)); cle = ''; }
   function montrerEntree(message = '') {
-    gestion.hidden = barre.hidden = sortir.hidden = true;
+    gestion.hidden = barre.hidden = sortir.hidden = avecCle.hidden = true;
     entree.hidden = false;
     refus.textContent = message;
   }
 
+  function montrerPhotos() {
+    entree.hidden = true;
+    gestion.hidden = false;
+    sortir.hidden = essai;
+    avecCle.hidden = $('essai').hidden = !essai;
+    publier.textContent = essai ? 'Enregistrer l’essai' : 'Mettre en ligne';
+  }
   async function ouvrir() {
     const commit = await tete();
     const texte = await lireAlbum(commit);
+    essai = false;
+    images = new Map();
     texteEnLigne = texte;
     enLigne = comprendre(texte);
     remettre(commit);
-    entree.hidden = true;
-    gestion.hidden = sortir.hidden = false;
+    montrerPhotos();
   }
+  async function ouvrirEssai() {
+    const garde = await window.Essai.lire().catch(() => null);
+    const r = garde ? null : await fetch(`../${ALBUM}?${Date.now()}`, { cache: 'no-store' }).catch(() => null);
+    if (!garde && !r?.ok) throw new Souci('La liste des photos ne se charge pas. Vérifiez internet, puis rechargez la page.', 0);
+    essai = true;
+    images = garde?.images ?? new Map();
+    enLigne = garde?.fiches ?? comprendre(await r.text());
+    remettre(BRANCHE);
+    montrerPhotos();
+    $('effacer').hidden = !garde;
+  }
+  const direSouci = (x) => (x instanceof Souci ? x.message : 'La liste des photos est illisible.');
 
   $('connexion').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -81,21 +104,34 @@
       // Seule une vraie écriture dit si la clé peut écrire : ce petit bout de texte n'est rattaché à rien, le site ne change pas
       await api('POST', 'git/blobs', { content: 'essai', encoding: 'utf-8' });
       await ouvrir();
+      await window.Essai.effacer().catch(() => {}); // le site montre de nouveau les vraies photos
       memoire(() => ($('rester').checked ? localStorage : sessionStorage).setItem(RANGEMENT, cle));
       $('cle').value = '';
-    } catch (x) { cle = ''; refus.textContent = x instanceof Souci ? x.message : 'La liste des photos est illisible.'; }
+    } catch (x) { cle = ''; refus.textContent = direSouci(x); }
     bouton.disabled = false;
   });
   sortir.addEventListener('click', () => {
     if (changements().length && !confirm('Vos changements ne sont pas en ligne. Se déconnecter quand même ?')) return;
     vider(); suivi = null; oublier(); montrerEntree();
   });
+  avecCle.addEventListener('click', async () => {
+    const garde = await window.Essai.lire().catch(() => null);
+    if ((garde || changements().length) && !confirm('Avec une clé, vous repartez des vraies photos : votre essai sera effacé. Continuer ?')) return;
+    vider(); enLigne = []; suivi = null; montrerEntree();
+  });
+  $('sans-cle').addEventListener('click', () => ouvrirEssai().catch((x) => { refus.textContent = direSouci(x); }));
+  $('effacer').addEventListener('click', async () => {
+    if (!confirm('Effacer l’essai et revenir aux vraies photos ?')) return;
+    await window.Essai.effacer().catch(() => {});
+    suivi = null;
+    ouvrirEssai().catch((x) => montrerEntree(direSouci(x)));
+  });
 
   /* ---------- Les photos à l'écran ---------- */
   function vider() { photos.forEach((p) => p.nouveau && URL.revokeObjectURL(p.vue)); photos = []; liste.replaceChildren(); }
   function remettre(commit) {
     vider();
-    photos = enLigne.map((f) => fiche({ f: { ...f }, vue: `../${f.fichier}`, secours: `https://raw.githubusercontent.com/${DEPOT}/${commit}/${f.fichier}` }));
+    photos = enLigne.map((f) => fiche({ f: { ...f }, vue: images.has(f.id) ? URL.createObjectURL(images.get(f.id)) : `../${f.fichier}`, secours: `https://raw.githubusercontent.com/${DEPOT}/${commit}/${f.fichier}` }));
     ranger();
   }
 
@@ -179,7 +215,7 @@
     $('compte').textContent = pluriel(n, 'photo', 'photos');
     $('vide').hidden = photos.length > 0;
     if (occupe) return;
-    if (mots.length) { suivi = null; message(`Pas encore en ligne : ${mots.join(', ')}.`, { boutons: true }); }
+    if (mots.length) { suivi = null; message(`${essai ? 'Pas encore enregistré' : 'Pas encore en ligne'} : ${mots.join(', ')}.`, { boutons: true }); }
     else if (!suivi) message('');
   }
   annuler.addEventListener('click', async () => {
@@ -272,7 +308,23 @@
       catch (x) { if (x.code !== 422 || essai === 3) throw x; }
     }
     texteEnLigne = texte;
-    enLigne = fiches.map((f) => ({ ...f }));
+    valider();
+  }
+
+  async function enregistrerEssai() {
+    const g = gardees(), restent = new Map();
+    g.forEach((p) => { const image = p.nouveau ?? images.get(p.f.id); if (image) restent.set(p.f.id, image); });
+    try { await window.Essai.ecrire({ fiches: g.map((p) => ({ ...p.f })), images: restent }); }
+    catch { throw new Souci('Ce navigateur refuse de garder l’essai. Quittez la navigation privée, puis réessayez.', 0); }
+    images = restent;
+    valider();
+    $('effacer').hidden = false;
+  }
+
+  // Ce qui est à l'écran devient la version de référence
+  function valider() {
+    const g = gardees();
+    enLigne = g.map((p) => ({ ...p.f }));
     photos.filter((p) => p.enlevee).forEach((p) => { p.el.remove(); if (p.nouveau) URL.revokeObjectURL(p.vue); });
     photos = g;
     photos.forEach((p) => { p.nouveau = null; });
@@ -297,21 +349,22 @@
     occupe = true;
     gestion.inert = true;
     suivi = null;
-    message('Vérification…');
+    message(essai ? 'Enregistrement…' : 'Vérification…');
     let souci = null;
-    try { await envoyer(); } catch (x) { souci = x.code === 0 || x.code === 409 ? x.message : `${x instanceof Souci ? x.message : 'La mise en ligne n’a pas marché. Réessayez.'} Rien n’a changé sur le site.`; }
+    try { await (essai ? enregistrerEssai() : envoyer()); } catch (x) { souci = x.code === 0 || x.code === 409 ? x.message : `${x instanceof Souci ? x.message : 'La mise en ligne n’a pas marché. Réessayez.'} Rien n’a changé sur le site.`; }
     occupe = false;
     gestion.inert = false;
     ranger();
     if (souci) message(souci, { boutons: true, erreur: true });
+    else if (essai) { suivi = {}; message('Essai enregistré. Cliquez sur « Voir le site » pour regarder.'); }
     else suivre(texteEnLigne);
   });
 
   /* ---------- Départ ---------- */
   cle = memoire(() => localStorage.getItem(RANGEMENT)) ?? memoire(() => sessionStorage.getItem(RANGEMENT)) ?? '';
-  if (!cle) montrerEntree();
+  if (!cle) ouvrirEssai().catch((x) => montrerEntree(direSouci(x)));
   else ouvrir().catch((x) => {
     if (x.code === 401) oublier();
-    montrerEntree(x instanceof Souci ? x.message : 'La liste des photos est illisible.');
+    montrerEntree(direSouci(x));
   });
 })();

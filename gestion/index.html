@@ -54,7 +54,12 @@ button { margin: 0; cursor: pointer; }
 .champ input, .champ textarea { width: 100%; min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid var(--trait); border-radius: 3px; background: #fff; font-size: 1rem; font-weight: 400; }
 .champ textarea { resize: vertical; }
 
+.choix { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+
 /* ---------- Photos ---------- */
+.essai { background: var(--jaune); }
+.essai .col { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; padding-block: 0.375rem; }
+.essai p { flex: 1 1 16rem; padding-block: 0.375rem; }
 .outils { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding-block: 2rem 1.25rem; }
 .outils h2 { margin-right: auto; }
 .outils input { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -96,6 +101,7 @@ button { margin: 0; cursor: pointer; }
 <header class="tete"><div class="col">
   <h1>Photos du site</h1>
   <a href="../bleu/#photos" target="_blank" rel="noopener">Voir le site</a>
+  <button class="lien" type="button" id="avec-cle" hidden>Entrer une clé</button>
   <button class="lien" type="button" id="sortir" hidden>Se déconnecter</button>
 </div></header>
 
@@ -108,7 +114,7 @@ button { margin: 0; cursor: pointer; }
       <label class="champ">Clé GitHub<input id="cle" name="cle" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></label>
       <label class="coche"><input type="checkbox" id="rester" checked><span>Rester connecté sur cet appareil. À décocher si l’appareil n’est pas à vous.</span></label>
       <p class="erreur" id="refus" role="alert"></p>
-      <div><button class="bouton" type="submit">Ouvrir les photos</button></div>
+      <div class="choix"><button class="bouton" type="submit">Ouvrir les photos</button><button class="lien" type="button" id="sans-cle">Essayer sans clé</button></div>
     </form>
     <p class="note">La clé reste dans votre navigateur et n’est envoyée qu’à GitHub. Ne la donnez à personne : elle permet de changer le site.</p>
   </div>
@@ -125,6 +131,10 @@ button { margin: 0; cursor: pointer; }
 </main>
 
 <main id="gestion" hidden>
+  <div class="essai" id="essai" hidden><div class="col">
+    <p><b>Mode essai.</b> Vos changements ne se voient que sur cet appareil. Le vrai site ne change pas.</p>
+    <button class="lien" type="button" id="effacer">Effacer l’essai</button>
+  </div></div>
   <div class="col outils">
     <h2 id="compte"></h2>
     <input type="file" id="fichiers" accept="image/*" multiple>
@@ -154,6 +164,7 @@ button { margin: 0; cursor: pointer; }
   </div>
 </li></template>
 
+<script src="essai.js"></script>
 <script src="gestion.js"></script>
 </body>
 </html>

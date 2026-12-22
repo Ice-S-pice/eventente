@@ -4742,7 +4742,7 @@ three/build/three.module.js:
   const [recto, verso] = feuille.children;
   const petit = matchMedia('(max-width: 47.99rem)');
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
-  const adresse = (n) => `../${PHOTOS[n].fichier}`;
+  const adresse = (n) => (PHOTOS[n].fichier.startsWith('blob:') ? PHOTOS[n].fichier : `../${PHOTOS[n].fichier}`);
   const net = (texte) => String(texte ?? '').replace(/[&<>"]/g, (s) => `&#${s.charCodeAt(0)};`);
   // Après la dernière photo d'un nombre impair, la page de droite reste blanche
   const contenu = (n) => {
@@ -4826,7 +4826,9 @@ three/build/three.module.js:
   else {
     const liste = document.createElement('script');
     liste.src = `../photos/album.js?${Date.now()}`; // toujours la liste du moment
-    liste.onload = liste.onerror = demarrer;
+    // Photos d'essai de la page « gestion » : seulement dans le navigateur qui les a faites
+    const essai = async () => { if (localStorage.getItem('eventente-essai')) { await import('../gestion/essai.js'); await window.Essai.montrer(); } };
+    liste.onload = liste.onerror = () => essai().catch(() => {}).then(demarrer);
     document.head.append(liste);
   }
 })();
