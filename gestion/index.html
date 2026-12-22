@@ -1,171 +1,228 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
-<title>Photos du site · Eventente Michot</title>
-<meta name="theme-color" content="#0077ad">
+<title>Les photos du site · Eventente Michot</title>
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
 <style>
-:root { --encre: #06283a; --doux: #4a6474; --jaune: #fec600; --jaune-clair: #ffd84d; --bleu: #0077ad; --trait: #b5cfdd; --fond: #e9f4fa; --rouge: #a8261b; }
+:root { --encre: #06283a; --doux: #44606f; --jaune: #fec600; --jaune-clair: #ffd84d; --bleu: #0077ad; --ciel: #e6f4fc; --ciel-fonce: #d0e8f6; --trait: #8fb0c2; --rouge: #a8261b; --sortie: cubic-bezier(0.23, 1, 0.32, 1); }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; background: var(--fond); color: var(--encre); font: 400 1rem/1.5 'Schibsted Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-h1, h2, p, ol { margin: 0; }
-h1 { font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-h2 { font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; }
+body { margin: 0; background: #fff; color: var(--encre); font: 400 1.125rem/1.45 'Schibsted Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ol, ul, figure { margin: 0; }
+h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+h1:focus, h2:focus { outline: none; }
+.colle { white-space: nowrap; }
 a { color: inherit; text-underline-offset: 0.2em; }
-button, input, textarea, select { font: inherit; color: inherit; }
-button { margin: 0; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
-.col { width: min(100% - 2.5rem, 75rem); margin-inline: auto; }
-.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: 3px; background: var(--jaune); font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 140ms; }
-.bouton:hover { background: var(--jaune-clair); }
-.bouton:disabled { opacity: 0.5; cursor: default; }
-.lien { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
-.lien:disabled { opacity: 0.5; cursor: default; }
+button, input { font: inherit; color: inherit; }
+button { margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
+.col { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
 
-.tete { background: var(--bleu); color: #fff; }
-.tete .col { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding-block: 0.625rem; }
-.tete h1 { margin-right: auto; padding-block: 0.5rem; }
-@media (max-width: 36rem) { .tete h1 { flex: 1 0 100%; padding-bottom: 0; } }
-.tete a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.tete :focus-visible, .barre :focus-visible { outline-color: var(--jaune); }
+/* Trois sortes de boutons : jaune pour avancer, bleu ciel pour le reste, souligné pour ce qui est rare */
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 60px; padding: 0 1.75rem; border: 0; border-radius: 3px; background: var(--jaune); color: var(--encre); font-size: 1.1875rem; font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; cursor: pointer; transition: transform 160ms var(--sortie), background-color 140ms; }
+.petit { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-height: 48px; padding: 0 1.125rem; border: 0; border-radius: 3px; background: var(--ciel); font-size: 1.0625rem; font-weight: 700; line-height: 1.15; transition: transform 160ms var(--sortie), background-color 140ms; }
+.petit--enlever { color: var(--rouge); }
+.lien { min-height: 48px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+.bouton:active, .petit:active { transform: scale(0.97); }
+.bouton:disabled, .petit:disabled { opacity: 0.4; cursor: default; transform: none; }
+.bouton svg, .petit svg, .retour svg { flex: none; width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 2.5; }
+@media (hover: hover) and (pointer: fine) {
+  .bouton:not(:disabled):hover { background: var(--jaune-clair); }
+  .petit:not(:disabled):hover { background: var(--ciel-fonce); }
+}
 
-/* ---------- Connexion ---------- */
-.entree { display: grid; gap: 2.5rem; padding-block: 3rem 5rem; }
-@media (min-width: 56rem) { .entree { grid-template-columns: 1fr 1fr; gap: 4rem; } }
-.entree > div { display: grid; align-content: start; gap: 1.25rem; }
-.entree form { display: grid; gap: 1rem; }
-.entree ol { display: grid; gap: 0.875rem; padding-left: 1.25rem; }
-.entree li::marker { font-weight: 700; }
-.coche { display: flex; align-items: start; gap: 0.625rem; }
-.coche input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.125rem 0 0; accent-color: var(--encre); }
-.note { color: var(--doux); font-size: 0.9375rem; }
+.tete { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; }
+.tete img { display: block; width: 122px; height: auto; }
+.tete a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+.essai { background: var(--ciel); }
+.essai p { padding-block: 0.75rem; font-size: 1.0625rem; }
+main { padding-block: clamp(1.75rem, 4vw, 3.25rem) 3rem; }
+
+/* ---------- 1. Les groupes ---------- */
+.groupes { display: grid; gap: 0.75rem; margin-top: 1.75rem; padding: 0; list-style: none; }
+.groupe { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 1.125rem; text-decoration: none; transition: transform 160ms var(--sortie); }
+.groupe:active { transform: scale(0.985); }
+.groupe__image { display: block; aspect-ratio: 4 / 3; background: var(--ciel); overflow: hidden; }
+.groupe__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.groupe b { display: block; font-size: 1.375rem; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.groupe span span { color: var(--doux); }
+@media (min-width: 44rem) {
+  .groupes { grid-template-columns: repeat(6, 1fr); gap: 2.25rem 1rem; margin-top: 2.5rem; }
+  .groupes li { grid-column: span 2; }
+  .groupes li:nth-child(-n + 2) { grid-column: span 3; }
+  .groupe { grid-template-columns: 1fr; gap: 0.875rem; }
+  .groupes li:nth-child(-n + 2) .groupe__image { aspect-ratio: 16 / 9; }
+  .groupes li:nth-child(-n + 2) b { font-size: 1.875rem; }
+}
+@media (hover: hover) and (pointer: fine) { .groupe:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; text-decoration-color: var(--jaune); } }
+
+/* ---------- 2. Un groupe ---------- */
+.retour { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 48px; margin-bottom: 0.5rem; font-weight: 600; }
+.haut { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 2rem; }
+.haut input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.haut input:focus-visible + .bouton { outline: 3px solid var(--bleu); outline-offset: 3px; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 2.25rem 1.25rem; margin-top: 2rem; padding: 0; list-style: none; }
+.photo__image { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: var(--ciel); overflow: hidden; }
+.photo__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 160ms; }
+.photo__marque { position: absolute; left: 0; bottom: 0; padding: 0.375rem 0.875rem; background: var(--jaune); font-weight: 700; }
+.photo__marque:empty { display: none; }
+.photo__nom { padding-top: 0.75rem; min-height: 4rem; line-height: 1.3; }
+.photo__nom b { display: block; font-size: 1.25rem; letter-spacing: -0.02em; }
+.photo__nom .sans { color: var(--doux); font-weight: 500; }
+.photo__gestes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.75rem; }
+.photo--enlevee .photo__image img { opacity: 0.25; }
+.photo--enlevee .photo__marque { background: var(--rouge); color: #fff; }
+.photo--enlevee [data-modifier] { display: none; }
+.photo--enlevee .petit--enlever { grid-column: 1 / -1; background: var(--jaune); color: var(--encre); }
+.vide { margin-top: 2rem; padding: 2rem 1.5rem; background: var(--ciel); }
+.depose { outline: 5px dashed var(--bleu); outline-offset: -14px; }
+
+/* ---------- 3. Une photo ---------- */
+.fiche { width: min(100% - 2rem, 60rem); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 4px; color: var(--encre); overflow: auto; overscroll-behavior: contain; opacity: 1; transform: none; transition: opacity 200ms var(--sortie), transform 200ms var(--sortie); }
+@starting-style { .fiche[open] { opacity: 0; transform: translateY(12px); } }
+.fiche::backdrop { background: rgb(6 40 58 / 0.7); }
+.fiche__photo { background: var(--ciel); }
+.fiche__photo img { display: block; width: 100%; height: 100%; max-height: 34dvh; object-fit: cover; }
+.fiche__corps { display: grid; align-content: start; gap: 1.5rem; padding: 1.5rem 1.25rem; }
+.fiche h2 { font-size: 1.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+@media (min-width: 52rem) {
+  .fiche__in { display: grid; grid-template-columns: 1fr 1fr; }
+  .fiche__photo img { max-height: none; }
+  .fiche__corps { padding: 2rem; }
+  .fiche__bas { margin: 0 -2rem -2rem; padding: 0.75rem 2rem 1.5rem; box-shadow: none; }
+}
+.champ { display: grid; gap: 0.375rem; font-weight: 700; }
+.champ small { font-size: 1rem; font-weight: 400; color: var(--doux); }
+.champ input { width: 100%; min-height: 54px; padding: 0.5rem 0.875rem; border: 2px solid var(--trait); border-radius: 3px; background: #fff; font-size: 1.1875rem; font-weight: 400; }
+.champ input:focus { border-color: var(--bleu); outline: 1px solid var(--bleu); outline-offset: 0; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
+.choix { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choix label { position: relative; }
+.choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choix span { display: flex; align-items: center; min-height: 48px; padding: 0 1rem; border-radius: 3px; background: var(--ciel); font-size: 1.0625rem; font-weight: 600; }
+.choix input:checked + span { background: var(--encre); color: #fff; }
+.choix input:focus-visible + span { outline: 3px solid var(--bleu); outline-offset: 3px; }
+.fiche__bas { position: sticky; bottom: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem; margin: 0 -1.25rem -1.5rem; padding: 0.75rem 1.25rem 1rem; background: #fff; box-shadow: 0 -1px 0 var(--ciel-fonce); }
+.fiche__bas .petit { min-height: 60px; }
+
+/* ---------- La clé ---------- */
+.entree { max-width: 40rem; }
+.entree form { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
+.coche { display: flex; align-items: center; gap: 0.75rem; min-height: 48px; }
+.coche input { flex: none; width: 1.625rem; height: 1.625rem; margin: 0; accent-color: var(--encre); }
 .erreur { color: var(--rouge); font-weight: 600; }
 .erreur:empty { display: none; }
+.rang { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+details { margin-top: 2rem; }
+summary { display: list-item; padding-block: 0.625rem; font-weight: 700; cursor: pointer; }
+details ol { display: grid; gap: 0.875rem; padding: 0.75rem 0 0 1.5rem; }
 
-.champ { display: grid; gap: 0.25rem; font-size: 0.875rem; font-weight: 600; }
-.champ input, .champ textarea { width: 100%; min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid var(--trait); border-radius: 3px; background: #fff; font-size: 1rem; font-weight: 400; }
-.champ textarea { resize: vertical; }
-
-.choix { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
-
-/* ---------- Photos ---------- */
-.essai { background: var(--jaune); }
-.essai .col { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; padding-block: 0.375rem; }
-.essai p { flex: 1 1 16rem; padding-block: 0.375rem; }
-.outils { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding-block: 2rem 1.25rem; }
-.outils h2 { margin-right: auto; }
-.outils input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.outils input:focus-visible + .bouton { outline: 3px solid var(--bleu); outline-offset: 2px; }
-.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; margin: 0 auto; padding: 0 0 8rem; list-style: none; }
-.photo { display: flex; flex-direction: column; background: #fff; border-radius: 4px; overflow: hidden; }
-.photo__image { position: relative; aspect-ratio: 4 / 3; background: #d3e5ef; }
-.photo__image img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 140ms; }
-.photo__marque { position: absolute; left: 0; bottom: 0; padding: 0.375rem 0.75rem; background: var(--jaune); font-size: 0.875rem; font-weight: 700; }
-.photo__marque:empty { display: none; }
-.photo__corps { display: grid; gap: 0.75rem; padding: 0.875rem; }
-.photo__place { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; }
-.photo__place label { display: flex; align-items: center; gap: 0.5rem; margin-right: auto; }
-.photo__place select { min-height: 44px; padding: 0 0.5rem; border: 1px solid var(--trait); border-radius: 3px; background: #fff; font-size: 1rem; }
-.photo__place button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 3px; background: var(--fond); }
-.photo__place button:hover { background: #d3e5ef; }
-.photo__place button:disabled { opacity: 0.35; cursor: default; }
-.photo__place svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; }
-.photo__enlever { position: absolute; top: 0.625rem; right: 0.625rem; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 3px; background: #fff; font-weight: 700; box-shadow: 0 1px 4px rgb(6 40 58 / 0.35); }
-.photo__enlever:hover { background: var(--rouge); color: #fff; }
-.photo--enlevee .photo__enlever:hover { background: var(--jaune); color: var(--encre); }
-.photo--enlevee { align-self: start; }
-.photo--enlevee img { opacity: 0.3; }
-.photo--enlevee .photo__marque { background: var(--rouge); color: #fff; }
-.photo--enlevee .photo__corps { display: none; }
-.vide { padding: 3rem 0 8rem; }
-.depose { outline: 4px dashed var(--bleu); outline-offset: -12px; }
-
-/* ---------- Barre du bas ---------- */
+/* ---------- Bas de page et barre ---------- */
+.pied { display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding-block: 1rem 2rem; font-size: 1.0625rem; color: var(--doux); }
+.avec-barre { padding-bottom: 9rem; }
 .barre { position: fixed; z-index: 5; inset: auto 0 0; background: var(--encre); color: #fff; padding-bottom: env(safe-area-inset-bottom); }
-.barre .col { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; padding-block: 0.75rem; }
-.barre p { flex: 1 1 14rem; font-weight: 600; }
-.barre .bouton { color: var(--encre); }
+.barre .col { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding-block: 0.875rem; }
+.barre p { flex: 1 1 15rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
+.barre :focus-visible { outline-color: var(--jaune); }
 .barre--erreur { background: var(--rouge); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }
+@media (max-width: 30rem) { .haut .bouton { width: 100%; } .haut > div { width: 100%; } .barre .bouton { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .bouton, .petit, .groupe, .fiche { transition-property: opacity, background-color; } .bouton:active, .petit:active, .groupe:active { transform: none; } }
 </style>
 </head>
 <body>
-<header class="tete"><div class="col">
-  <h1>Photos du site</h1>
+<header class="col tete">
+  <img src="logo.png" alt="Eventente Michot">
   <a href="../bleu/#photos" target="_blank" rel="noopener">Voir le site</a>
-  <button class="lien" type="button" id="avec-cle" hidden>Entrer une clé</button>
-  <button class="lien" type="button" id="sortir" hidden>Se déconnecter</button>
-</div></header>
+</header>
+<div class="essai" id="essai" hidden><p class="col"><b>C’est un essai.</b> Le vrai site ne change pas.</p></div>
+<noscript><p class="col">Cette page a besoin de JavaScript.</p></noscript>
 
-<noscript><p class="col" style="padding-block:2rem">Cette page a besoin de JavaScript.</p></noscript>
+<main class="col" id="accueil" hidden>
+  <h1 tabindex="-1">Quelles photos <span class="colle">voulez-vous</span> changer&nbsp;?</h1>
+  <ul class="groupes" id="groupes"></ul>
+</main>
+
+<main class="col" id="vue" hidden>
+  <a class="retour" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tous les groupes</a>
+  <div class="haut">
+    <h1 id="titre" tabindex="-1"></h1>
+    <div>
+      <input type="file" id="fichiers" accept="image/*" multiple>
+      <label class="bouton" for="fichiers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Ajouter des photos</label>
+    </div>
+  </div>
+  <p class="vide" id="vide" hidden>Il n’y a pas encore de photo ici. Ce groupe n’apparaît pas sur le site tant qu’il est vide.</p>
+  <ul class="photos" id="photos"></ul>
+</main>
 
 <main class="col entree" id="entree" hidden>
-  <div>
-    <h2>Entrez votre clé</h2>
-    <form id="connexion">
-      <label class="champ">Clé GitHub<input id="cle" name="cle" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></label>
-      <label class="coche"><input type="checkbox" id="rester" checked><span>Rester connecté sur cet appareil. À décocher si l’appareil n’est pas à vous.</span></label>
-      <p class="erreur" id="refus" role="alert"></p>
-      <div class="choix"><button class="bouton" type="submit">Ouvrir les photos</button><button class="lien" type="button" id="sans-cle">Essayer sans clé</button></div>
-    </form>
-    <p class="note">La clé reste dans votre navigateur et n’est envoyée qu’à GitHub. Ne la donnez à personne : elle permet de changer le site.</p>
-  </div>
-  <div>
-    <h2>Pas encore de clé&nbsp;?</h2>
+  <h1 tabindex="-1">Entrez votre clé</h1>
+  <form id="connexion">
+    <p>C’est à faire une seule fois sur cet appareil.</p>
+    <label class="champ">Clé GitHub<input id="cle" name="cle" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></label>
+    <label class="coche"><input type="checkbox" id="rester" checked><span>Se souvenir de moi sur cet appareil</span></label>
+    <p class="erreur" id="refus" role="alert"></p>
+    <div class="rang"><button class="bouton" type="submit">Ouvrir les photos</button><button class="lien" type="button" id="sans-cle">Essayer sans clé</button></div>
+  </form>
+  <details>
+    <summary>Comment créer la clé&nbsp;?</summary>
     <ol>
       <li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new?name=Photos+Eventente&amp;description=Changer+les+photos+du+site&amp;target_name=Ice-S-pice&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">la page de création de clé</a> et connectez-vous à GitHub avec le compte Ice-S-pice.</li>
       <li>Sous «&nbsp;Repository access&nbsp;», choisissez «&nbsp;Only select repositories&nbsp;», puis «&nbsp;eventente&nbsp;».</li>
       <li>Sous «&nbsp;Permissions&nbsp;», vérifiez que «&nbsp;Contents&nbsp;» est sur «&nbsp;Read and write&nbsp;».</li>
       <li>Cliquez sur «&nbsp;Generate token&nbsp;», copiez la clé et collez-la ici.</li>
     </ol>
-    <p class="note">La clé est valable un an. Ensuite, il suffit d’en refaire une.</p>
-  </div>
+    <p style="margin-top:1rem">La clé est valable un an. Elle permet de changer le site : ne la donnez à personne.</p>
+  </details>
 </main>
 
-<main id="gestion" hidden>
-  <div class="essai" id="essai" hidden><div class="col">
-    <p><b>Mode essai.</b> Vos changements ne se voient que sur cet appareil. Le vrai site ne change pas.</p>
-    <button class="lien" type="button" id="effacer">Effacer l’essai</button>
-  </div></div>
-  <div class="col outils">
-    <h2 id="compte"></h2>
-    <input type="file" id="fichiers" accept="image/*" multiple>
-    <label class="bouton" for="fichiers">Ajouter des photos</label>
-  </div>
-  <p class="col vide" id="vide" hidden>Aucune photo. L’album est caché sur le site.</p>
-  <ul class="col photos" id="photos"></ul>
-</main>
+<footer class="col pied" id="pied" hidden>
+  <button class="lien" type="button" id="effacer">Effacer l’essai</button>
+  <button class="lien" type="button" id="avec-cle">Changer le vrai site, avec une clé</button>
+  <button class="lien" type="button" id="sortir">Se déconnecter</button>
+</footer>
 
 <div class="barre" id="barre" hidden><div class="col">
   <p id="etat" role="status"></p>
-  <button class="lien" type="button" id="annuler">Tout annuler</button>
-  <button class="bouton" type="button" id="publier">Mettre en ligne</button>
+  <button class="lien" type="button" id="annuler">Annuler</button>
+  <button class="bouton" type="button" id="publier"></button>
+  <a class="bouton" id="regarder" href="../bleu/#photos" target="_blank" rel="noopener">Voir le site</a>
 </div></div>
 
+<dialog class="fiche" id="fiche" aria-labelledby="fiche-titre"><div class="fiche__in">
+  <div class="fiche__photo"><img id="fiche-image" alt=""></div>
+  <form class="fiche__corps" method="dialog">
+    <h2 id="fiche-titre" tabindex="-1" autofocus></h2>
+    <label class="champ">Nom de la photo<input data-champ="titre" maxlength="60" autocomplete="off"></label>
+    <label class="champ"><span>Taille ou lieu <small>(facultatif)</small></span><input data-champ="detail" maxlength="60" autocomplete="off"></label>
+    <fieldset><legend>Groupe</legend><div class="choix" id="fiche-groupes"></div></fieldset>
+    <fieldset><legend id="fiche-place"></legend><div class="choix">
+      <button class="petit" type="button" data-place="premier">En premier</button>
+      <button class="petit" type="button" data-place="avant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Avant</button>
+      <button class="petit" type="button" data-place="apres">Après<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div></fieldset>
+    <div class="fiche__bas"><button class="petit petit--enlever" type="button" id="fiche-enlever">Enlever</button><button class="bouton" type="submit">Terminé</button></div>
+  </form>
+</div></dialog>
+
 <template id="modele"><li class="photo">
-  <div class="photo__image"><img alt=""><span class="photo__marque"></span><button type="button" class="photo__enlever" data-enlever>Enlever</button></div>
-  <div class="photo__corps">
-    <div class="photo__place">
-      <label>Place <select></select></label>
-      <button type="button" data-pas="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" data-pas="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <label class="champ">Titre<input data-champ="titre" maxlength="60" placeholder="Un mariage"></label>
-    <label class="champ">Précision<input data-champ="detail" maxlength="60" placeholder="6 × 6 m"></label>
-    <label class="champ">Ce qu’on voit, pour les aveugles<textarea data-champ="description" rows="2" maxlength="200"></textarea></label>
-  </div>
+  <button type="button" class="photo__image" tabindex="-1" aria-hidden="true"><img alt=""><span class="photo__marque"></span></button>
+  <p class="photo__nom"><b></b><span></span></p>
+  <div class="photo__gestes"><button type="button" class="petit" data-modifier>Modifier</button><button type="button" class="petit petit--enlever" data-enlever>Enlever</button></div>
 </li></template>
 
 <!-- Changer le numéro à chaque modification : sinon le navigateur garde l’ancien fichier 10 minutes -->
-<script src="essai.js?v=2"></script>
-<script src="gestion.js?v=2"></script>
+<script src="../photos/groupes.js?v=3"></script>
+<script src="essai.js?v=3"></script>
+<script src="gestion.js?v=3"></script>
 </body>
 </html>

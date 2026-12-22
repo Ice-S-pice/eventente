@@ -280,6 +280,11 @@ button { background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
 /* ---------- Déjà montées : un album dont on tourne les pages ---------- */
 .album { padding-block: 5rem; background: #e6f4fc; overflow: clip; touch-action: pan-y pinch-zoom; }
 .album__tete { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
+.groupes { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 1.25rem; }
+.groupes:empty { display: none; }
+.groupes button { min-height: 44px; padding: 0 1rem; border-radius: 3px; background: var(--ciel); color: #06283a; font-weight: 700; transition: background-color 140ms; }
+.groupes button:hover { background: #d0e8f6; }
+.groupes [aria-pressed='true'], .groupes [aria-pressed='true']:hover { background: var(--jaune); }
 .fleches { display: flex; flex: none; gap: 2px; }
 .fleches[hidden] { display: none; }
 .fleches button { display: grid; place-items: center; width: 56px; height: 56px; background: var(--jaune); color: var(--encre); transition: background-color 140ms; }
@@ -612,12 +617,13 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
   <section class="album" id="photos" aria-labelledby="album-titre">
     <div class="col">
       <div class="album__tete">
-        <h2 id="album-titre">Déjà montées</h2>
+        <h2 id="album-titre">Nos tentes en photos</h2>
         <div class="fleches">
           <button type="button" data-pas="-1" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button type="button" data-pas="1" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
+      <div class="groupes" role="group" aria-label="Choisir un groupe de photos"></div>
     </div>
     <div class="livre">
       <figure class="page page--gauche"></figure>
@@ -4949,6 +4955,7 @@ three/build/three.module.js:
    *)
 */
 </script>
+<script src="../photos/groupes.js"></script>
 <script>
 /* ---------- Des rubriques vers le formulaire ---------- */
 // La remarque écrite par un bouton « Demander un prix » ; ce que le visiteur a tapé lui-même n'est jamais remplacé
@@ -5152,7 +5159,7 @@ const proposer = (() => {
 /* ---------- Déjà montées ---------- */
 (() => {
   // La liste des photos est dans photos/album.js : la page « gestion » la met à jour
-  let PHOTOS = [];
+  let TOUTES = [], PHOTOS = [], groupes = [], groupe = ''; // PHOTOS : celles du groupe ouvert
   const album = document.querySelector('.album');
   const livre = album.querySelector('.livre');
   const gauche = album.querySelector('.page--gauche');
@@ -5161,53 +5168,62 @@ const proposer = (() => {
   const [recto, verso] = feuille.children;
   const petit = matchMedia('(max-width: 47.99rem)');
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
-  const adresse = (n) => (PHOTOS[n].fichier.startsWith('blob:') ? PHOTOS[n].fichier : `../${PHOTOS[n].fichier}`);
+  const adresse = (f) => (f.fichier.startsWith('blob:') ? f.fichier : `../${f.fichier}`);
+  const photosDe = (id) => TOUTES.filter((f) => f.groupe === id);
+  const voisin = (s) => groupes[(groupes.findIndex((g) => g.id === groupe) + s + groupes.length) % groupes.length].id;
   const net = (texte) => String(texte ?? '').replace(/[&<>"]/g, (s) => `&#${s.charCodeAt(0)};`);
   // Après la dernière photo d'un nombre impair, la page de droite reste blanche
-  const contenu = (n) => {
-    const f = PHOTOS[n];
+  const contenu = (f) => {
     if (!f) return '';
-    return `<img src="${adresse(n)}" alt="${net(f.description || f.titre)}"${f.cadrage ? ` style="object-position: ${net(f.cadrage)}"` : ''}><figcaption><b>${net(f.titre)}</b> ${net(f.detail)}</figcaption>`;
+    return `<img src="${adresse(f)}" alt="${net(f.description || f.titre)}"${f.cadrage ? ` style="object-position: ${net(f.cadrage)}"` : ''}><figcaption><b>${net(f.titre)}</b> ${net(f.detail)}</figcaption>`;
   };
   const garde = new Map(); // photos déjà chargées, pour qu'aucune page ne tourne à vide
-  const charger = (n) => {
-    if (n < 0 || n >= PHOTOS.length) return null;
-    if (!garde.has(n)) { const i = new Image(); i.src = adresse(n); garde.set(n, i.decode().catch(() => {})); }
-    return garde.get(n);
+  const charger = (f) => {
+    if (!f) return null;
+    if (!garde.has(f)) { const i = new Image(); i.src = adresse(f); garde.set(f, i.decode().catch(() => {})); }
+    return garde.get(f);
   };
   let p = 0, demande = 0, animation = null;
 
-  async function aller(n) {
+  // Après la dernière photo d'un groupe vient la première du groupe suivant, et l'inverse
+  async function aller(n, vers = groupe, sens = n > p ? 1 : -1) {
     const simple = petit.matches;
-    if (n >= PHOTOS.length) n = 0;
-    if (n < 0) n = PHOTOS.length - 1;
+    if (n >= photosDe(vers).length) { vers = voisin(1); n = 0; }
+    if (n < 0) { vers = voisin(-1); n = photosDe(vers).length - 1; }
     if (!simple) n -= n % 2;
-    const moi = ++demande, avant = p - (p % 2), sens = n > p ? 1 : -1;
-    if (n === p) return;
+    if (n === p && vers === groupe) return;
+    const moi = ++demande;
     p = n;
-    await Promise.all([charger(n), !simple && charger(n + 1)]);
+    if (vers !== groupe) { groupe = vers; PHOTOS = photosDe(vers); marquer(); }
+    const une = PHOTOS[n], deux = PHOTOS[n + 1];
+    await Promise.all([charger(une), !simple && charger(deux)]);
     if (moi !== demande) return;
     animation?.finish();
     album.querySelector('.lu').textContent = PHOTOS.slice(n, n + (simple ? 1 : 2)).map((f) => f.titre).filter(Boolean).join(', ');
     if (simple || calme.matches) {
-      gauche.innerHTML = contenu(n);
-      droite.innerHTML = contenu(n + 1);
+      gauche.innerHTML = contenu(une);
+      droite.innerHTML = contenu(deux);
     } else {
       const ancienneGauche = gauche.innerHTML, ancienneDroite = droite.innerHTML;
-      recto.innerHTML = sens > 0 ? ancienneDroite : contenu(n + 1);
-      verso.innerHTML = sens > 0 ? contenu(n) : ancienneGauche;
+      recto.innerHTML = sens > 0 ? ancienneDroite : contenu(deux);
+      verso.innerHTML = sens > 0 ? contenu(une) : ancienneGauche;
       feuille.hidden = false;
       const angles = [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }];
       animation = feuille.animate(sens > 0 ? angles : angles.reverse(), { duration: 620, easing: 'cubic-bezier(0.45, 0.1, 0.25, 1)', fill: 'forwards' });
-      if (sens > 0) droite.innerHTML = contenu(n + 1); else gauche.innerHTML = contenu(n);
-      const celle = animation, p0 = n;
-      const poser = () => { gauche.innerHTML = contenu(p0); droite.innerHTML = contenu(p0 + 1); feuille.hidden = true; celle.cancel(); if (animation === celle) animation = null; };
+      if (sens > 0) droite.innerHTML = contenu(deux); else gauche.innerHTML = contenu(une);
+      const celle = animation;
+      const poser = () => { gauche.innerHTML = contenu(une); droite.innerHTML = contenu(deux); feuille.hidden = true; celle.cancel(); if (animation === celle) animation = null; };
       animation = { finish: () => { celle.onfinish = null; poser(); } };
       celle.onfinish = poser;
     }
-    [2, 3, -1, -2, 1].forEach((d) => charger(n + d));
+    [2, 3, -1, -2, 1].forEach((d) => charger(PHOTOS[n + d]));
+    if (n + 2 >= PHOTOS.length) photosDe(voisin(1)).slice(0, 2).forEach(charger);
   }
-  const pas = (s) => aller(petit.matches ? p + s : p - (p % 2) + 2 * s);
+  const pas = (s) => aller(petit.matches ? p + s : p - (p % 2) + 2 * s, groupe, s);
+  // Un bouton par groupe qui a des photos
+  const choix = album.querySelector('.groupes');
+  const marquer = () => [...choix.children].forEach((b, i) => b.setAttribute('aria-pressed', groupes[i].id === groupe));
+  const ordre = (id) => groupes.findIndex((g) => g.id === id);
   album.querySelectorAll('[data-pas]').forEach((b) => b.addEventListener('click', () => pas(Number(b.dataset.pas))));
   let glisse = false;
   livre.addEventListener('click', (e) => {
@@ -5226,27 +5242,37 @@ const proposer = (() => {
   function poserPages() {
     animation?.finish();
     if (!petit.matches) p -= p % 2;
-    gauche.innerHTML = contenu(p);
-    droite.innerHTML = contenu(p + 1);
-    album.querySelector('.fleches').hidden = PHOTOS.length <= (petit.matches ? 1 : 2);
+    gauche.innerHTML = contenu(PHOTOS[p]);
+    droite.innerHTML = contenu(PHOTOS[p + 1]);
+    album.querySelector('.fleches').hidden = groupes.length < 2 && PHOTOS.length <= (petit.matches ? 1 : 2);
   }
   petit.addEventListener('change', poserPages);
 
   function demarrer() {
-    PHOTOS = window.ALBUM ?? [];
+    const noms = window.GROUPES ?? [{ id: '', nom: '' }];
+    TOUTES = (window.ALBUM ?? []).map((f) => (noms.some((g) => g.id === f.groupe) ? f : { ...f, groupe: noms[0].id }));
     // Sans photo, pas d'album vide
-    album.hidden = !PHOTOS.length;
-    document.querySelectorAll('a[href="#photos"]').forEach((a) => { a.hidden = !PHOTOS.length; });
-    if (!PHOTOS.length) return;
+    album.hidden = !TOUTES.length;
+    document.querySelectorAll('a[href="#photos"]').forEach((a) => { a.hidden = !TOUTES.length; });
+    if (!TOUTES.length) return;
+    groupes = noms.filter((g) => photosDe(g.id).length);
+    groupe = groupes[0].id;
+    PHOTOS = photosDe(groupe);
+    if (groupes.length > 1) choix.replaceChildren(...groupes.map((g) => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: g.nom });
+      b.addEventListener('click', () => aller(0, g.id, g.id === groupe ? undefined : Math.sign(ordre(g.id) - ordre(groupe))));
+      return b;
+    }));
+    marquer();
     poserPages();
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); [2, 3].forEach(charger); } }, { rootMargin: '400px' }).observe(livre);
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); PHOTOS.slice(2, 4).forEach(charger); } }, { rootMargin: '400px' }).observe(livre);
   }
   if (window.ALBUM) demarrer();
   else {
     const liste = document.createElement('script');
     liste.src = `../photos/album.js?${Date.now()}`; // toujours la liste du moment
     // Photos d'essai de la page « gestion » : seulement dans le navigateur qui les a faites
-    const essai = async () => { if (localStorage.getItem('eventente-essai')) { await import('../gestion/essai.js'); await window.Essai.montrer(); } };
+    const essai = async () => { if (localStorage.getItem('eventente-essai')) { await import('../gestion/essai.js?v=3'); await window.Essai.montrer(); } };
     liste.onload = liste.onerror = () => essai().catch(() => {}).then(demarrer);
     document.head.append(liste);
   }
