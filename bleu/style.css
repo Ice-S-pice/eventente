@@ -252,7 +252,7 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
    --large et --droite placent la scène ; elle n'est jamais affichée plus grande que la photo d'origine. */
 .ouverture { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); color: #fff; overflow: clip; }
 .ouverture__mots { position: relative; z-index: 1; display: grid; justify-items: start; gap: 1.25rem; padding: 1.75rem 1.25rem 0; }
-.ouverture h1, .achat h1, .liste__nom { font-family: 'MuseoModerno', 'Schibsted Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
+.ouverture h1, .achat h1, .porte__nom, .liste__nom { font-family: 'MuseoModerno', 'Schibsted Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
 .ouverture h1 { font-size: min(var(--corps-m, 11.6vw), 9rem); }
 .ouverture h1 span, .achat h1 span { display: block; }
 .ouverture h1 span + span, .achat h1 span + span { color: var(--jaune); }
@@ -272,24 +272,38 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
   .ouverture--longue p { align-self: end; }
 }
 
-/* ---------- Les cinq rubriques de l'accueil : six cases égales, la question puis cinq photos de même taille ---------- */
-.rubriques { display: grid; gap: 1.25rem; padding: 3.5rem 1.25rem; background: #fff; }
-.portes { display: contents; list-style: none; }
-.porte a { display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: center; column-gap: 1rem; text-decoration: none; }
-.porte__photo { display: block; overflow: hidden; border-radius: 3px; }
-.porte__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.porte__nom { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em; }
-.porte__nom svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; transition: translate 200ms var(--sortie); }
-.porte__quoi { display: block; margin-top: 0.125rem; color: var(--doux); line-height: 1.4; }
-.porte a:focus-visible { outline-offset: 6px; }
-@media (hover: hover) and (pointer: fine) { .porte a:hover .porte__nom svg { translate: 4px 0; } }
-@media (min-width: 48rem) {
-  .rubriques { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.5rem; padding: clamp(4rem, 6.4vw, 6rem) 2.5vw; }
-  .rubriques h2 { padding-right: 1rem; }
-  .porte a { display: block; }
-  .porte__mots { display: block; margin-top: 0.875rem; }
-  .porte__nom { font-size: clamp(1.25rem, 1rem + 0.6vw, 1.5rem); }
+/* ---------- Les cinq rubriques de l'accueil : cinq tentes découpées sur une seule ligne, dans le même bleu que l'ouverture ----------
+   Les cinq images ont la même toile (800 x 512) : tente centrée, large de 640, pieds sur la même ligne (448).
+   Leurs bords sont transparents : elles débordent un peu de leur case pour que les tentes se touchent presque.
+   Téléphone : une par ligne, le nom à côté. Tablette : deux puis trois. Ordinateur : cinq d'affilée. */
+.portes { display: grid; margin: -1px 0 0; padding: 0 1.25rem 2.5rem; background: var(--fond); color: #fff; list-style: none; overflow: clip; }
+.porte { display: grid; grid-template-columns: 52% minmax(0, 1fr); align-items: center; text-decoration: none; }
+.porte__tente { display: block; margin-left: -10%; }
+.porte__tente img { display: block; width: 100%; height: auto; transform-origin: 50% 87.5%; transition: scale 300ms var(--sortie); }
+.porte__nom { display: block; font-size: clamp(1.125rem, 5.6vw, 2.5rem); line-height: 1.15; transition: color 200ms ease; }
+.porte__quoi { display: block; margin-top: 0.25rem; font-size: 1rem; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.porte:active img { scale: 0.98; }
+.porte:focus-visible { outline: 3px solid var(--jaune); outline-offset: 4px; border-radius: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .porte:hover img { scale: 1.04; }
+  .porte:hover .porte__nom { color: var(--jaune); }
 }
+@media (min-width: 48rem) {
+  .portes { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem 1rem; padding: 0 2.5vw 4rem; }
+  .portes li { grid-column: span 2; }
+  .portes li:first-child { grid-column: 2 / span 2; }
+  .portes li:nth-child(3) { grid-column: 1 / span 2; }
+  .porte { display: block; text-align: center; }
+  .porte__tente { margin-inline: -9%; }
+  .porte__nom { font-size: 1.625rem; }
+}
+@media (min-width: 64rem) {
+  .portes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 1vw; padding: 1vw 2.5vw clamp(3.5rem, 5vw, 6rem); }
+  .portes li:nth-child(n) { grid-column: auto; }
+  .porte__nom { font-size: clamp(1.25rem, 1.95vw, 2.5rem); }
+  .porte__quoi { font-size: clamp(0.9375rem, 0.62rem + 0.4vw, 1.1875rem); }
+}
+@media (prefers-reduced-motion: reduce) { .porte__tente img { transition: none; } .porte:hover img, .porte:active img { scale: none; } }
 
 /* ---------- Pages : ce qu'elles partagent ---------- */
 .bloc { padding-block: clamp(4rem, 8vw, 7rem); }
@@ -429,7 +443,7 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .tete { view-transition-name: tete; }
-  .porte__photo, .ouverture__photo { view-transition-class: photo; }
+  .porte__tente, .ouverture__photo { view-transition-class: photo; }
   .ouverture__mots, .achat__mots { view-transition-name: mots; } /* le titre passe devant la photo qui grandit */
   ::view-transition-group(*) { animation-duration: 460ms; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; }
