@@ -222,6 +222,12 @@ legend, label > span { display: block; padding: 0; margin-bottom: 0.375rem; font
   .date-lieu { grid-template-columns: 11rem minmax(0, 1fr); }
   .date-lieu label + label { border-top: 0; border-left: 1px solid #c3d0d6; }
 }
+/* Jours du montage et du démontage : côte à côte dès qu'il y a la place */
+.jours { display: grid; gap: 0.9375rem 0.75rem; }
+.jours input { text-align: left; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.jours .vide { color: var(--doux); }
+.jours ::-webkit-date-and-time-value { text-align: left; }
+@media (min-width: 30rem) { .jours { grid-template-columns: 1fr 1fr; } }
 /* Sur téléphone, les quatre sols en deux lignes de deux */
 @media (max-width: 29.99rem) {
   .choix--sol { display: grid; grid-template-columns: 1fr 1fr; }

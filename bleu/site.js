@@ -91,11 +91,15 @@ function tourneSeule(toile, trois) {
             <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.5-4.6-6.75-8.1-6.75-11a6.75 6.75 0 0 1 13.5 0c0 2.9-2.25 6.4-6.75 11z"/><circle cx="12" cy="10" r="2.25"/></svg><input name="lieu" autocomplete="address-level2" maxlength="160" placeholder="Adresse ou ville" aria-label="Lieu"></label>
           </div>
         </fieldset>
+        <fieldset class="jours" data-location>
+          <label class="champ"><span>Jour du montage</span><input name="montage" type="date" class="vide"></label>
+          <label class="champ"><span>Jour du démontage</span><input name="demontage" type="date" class="vide"></label>
+        </fieldset>
         <fieldset data-location>
           <legend>Type de sol</legend>
           <div class="choix choix--sol">
             <label><input type="radio" name="sol" value="Herbe"><span>Herbe</span></label>
-            <label><input type="radio" name="sol" value="Tout-venant"><span>Tout-venant</span></label>
+            <label><input type="radio" name="sol" value="Gravier"><span>Gravier</span></label>
             <label><input type="radio" name="sol" value="Goudron"><span>Goudron</span></label>
             <label><input type="radio" name="sol" value="Béton"><span>Béton</span></label>
           </div>
@@ -134,7 +138,7 @@ function tourneSeule(toile, trois) {
         </div>
       </form>
   </div>
-  <div class="pied"><div class="col"><p>Eventente Michot, Crissier</p><nav class="pied__liens" aria-label="Pages">${liens(PAGES).join('')}</nav></div></div>`;
+  <div class="pied"><div class="col"><p>Eventente Michot, Crissier, depuis 2012</p><nav class="pied__liens" aria-label="Pages">${liens(PAGES).join('')}</nav></div></div>`;
   pied.querySelectorAll('[name=projet]').forEach((r) => { r.defaultChecked = r.value === pour; });
 })();
 
@@ -177,10 +181,11 @@ window.Demande = (() => {
   const form = document.querySelector('.contact form'), bouton = form.querySelector('[type=submit]'), etat = form.querySelector('[role=status]');
   function lire(d) {
     const v = (n) => (d.get(n) ?? '').trim();
-    const date = v('date').split('-').reverse().join('.');
+    const jour = (n) => v(n).split('-').reverse().join('.');
+    const date = jour('date');
     return {
       sujet: ['Demande de prix', v('projet'), date].filter(Boolean).join(', '),
-      champs: [['C’est pour', v('projet')], ['Nom', v('nom')], ['Téléphone', v('telephone')], ['E-mail', v('email')], ['Date', date], ['Lieu', v('lieu')], ['Type de sol', v('sol')], ['Planter des piquets', v('planter')], ['Accès en camionnette', v('camionnette')], ['Besoin d’éclairage', v('eclairage')], ['Besoin de chauffage', v('chauffage')], ['Besoin de mobilier', v('mobilier')], ['Mobilier', d.getAll('meubles').join(', ')], ['Remarque', v('message')]].filter(([, x]) => x),
+      champs: [['C’est pour', v('projet')], ['Nom', v('nom')], ['Téléphone', v('telephone')], ['E-mail', v('email')], ['Date', date], ['Jour du montage', jour('montage')], ['Jour du démontage', jour('demontage')], ['Lieu', v('lieu')], ['Type de sol', v('sol')], ['Planter des piquets', v('planter')], ['Accès en camionnette', v('camionnette')], ['Besoin d’éclairage', v('eclairage')], ['Besoin de chauffage', v('chauffage')], ['Besoin de mobilier', v('mobilier')], ['Mobilier', d.getAll('meubles').join(', ')], ['Remarque', v('message')]].filter(([, x]) => x),
     };
   }
   function messagerie({ sujet, champs }) {
@@ -198,13 +203,21 @@ window.Demande = (() => {
     });
     if (!r.ok || !(await r.json()).success) throw new Error();
   }
-  // La date : pas avant aujourd'hui, et en gris tant qu'elle n'est pas choisie
-  const quand = form.elements.date, griser = () => quand.classList.toggle('vide', !quand.value);
-  quand.min = new Date().toLocaleDateString('sv'); // AAAA-MM-JJ
-  quand.addEventListener('input', griser);
-  quand.addEventListener('click', () => { try { quand.showPicker(); } catch { /* vieux navigateur : la date se tape au clavier */ } });
-  form.addEventListener('reset', () => setTimeout(griser));
-  griser();
+  // Les dates : pas avant aujourd'hui, le montage avant la fête et le démontage après, et en gris tant qu'elles ne sont pas choisies
+  const { date: fete, montage, demontage } = form.elements, jours = [fete, montage, demontage];
+  const accorder = () => {
+    const aujourdhui = new Date().toLocaleDateString('sv'); // AAAA-MM-JJ
+    fete.min = montage.min = aujourdhui;
+    montage.max = fete.value || demontage.value;
+    demontage.min = fete.value || montage.value || aujourdhui;
+    jours.forEach((j) => j.classList.toggle('vide', !j.value));
+  };
+  jours.forEach((j) => {
+    j.addEventListener('input', accorder);
+    j.addEventListener('click', () => { try { j.showPicker(); } catch { /* vieux navigateur : la date se tape au clavier */ } });
+  });
+  form.addEventListener('reset', () => setTimeout(accorder));
+  accorder();
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = new FormData(form), demande = lire(d);
