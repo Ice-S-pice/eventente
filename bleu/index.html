@@ -10,8 +10,8 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=MuseoModerno:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
-<script type="speculationrules">{"prerender": [{"where": {"selector_matches": ".porte a, .tete__page"}, "eagerness": "moderate"}]}</script>
+<link rel="stylesheet" href="style.css?v=10">
+<script type="speculationrules">{"prerender": [{"where": {"selector_matches": ".porte, .tete__page"}, "eagerness": "moderate"}]}</script>
 </head>
 <body>
 <header class="accueil">
@@ -47,86 +47,32 @@
 <main>
   <nav aria-label="Rubriques">
     <ul class="portes" role="list">
-      <li><a class="porte vue" href="manifestations/" style="--rubrique: manifestations">
-        <span class="porte__photo"><img src="photos/rubrique-manifestations.webp" srcset="photos/rubrique-manifestations-m.webp 800w, photos/rubrique-manifestations.webp 1300w" sizes="(min-width: 44rem) 54vw, 100vw" width="1300" height="910" alt=""></span>
+      <li><a class="porte" href="manifestations/" style="--rubrique: manifestations">
+        <picture class="porte__photo"><source media="(min-width: 64rem)" srcset="photos/porte-manifestations.webp" width="530" height="747"><img src="photos/porte-manifestations-m.webp" width="800" height="544" alt="" loading="lazy"></picture>
         <span class="porte__nom">Manifestations</span>
         <span class="porte__quoi">Courses, tournois, concerts, marchés</span>
       </a></li>
       <li><a class="porte" href="mariages-et-fetes/" style="--rubrique: mariages-et-fetes">
-        <span class="porte__photo"><img src="photos/rubrique-mariages.webp" srcset="photos/rubrique-mariages-m.webp 800w, photos/rubrique-mariages.webp 1300w" sizes="(min-width: 44rem) 54vw, 100vw" width="1300" height="910" alt="" loading="lazy"></span>
-        <span class="porte__nom">Mariages et fêtes</span>
+        <picture class="porte__photo"><source media="(min-width: 64rem)" srcset="photos/porte-mariages.webp" width="680" height="952"><img src="photos/porte-mariages-m.webp" width="800" height="560" alt="" loading="lazy"></picture>
+        <span class="porte__nom">Mariages et&nbsp;fêtes</span>
         <span class="porte__quoi">Au jardin, sur la terrasse</span>
       </a></li>
       <li><a class="porte" href="chantiers/" style="--rubrique: chantiers">
-        <span class="porte__photo"><img src="photos/rubrique-chantiers.webp" width="1000" height="700" alt="" loading="lazy"></span>
+        <picture class="porte__photo"><source media="(min-width: 64rem)" srcset="photos/porte-chantiers.webp" width="501" height="701"><img src="photos/porte-chantiers-m.webp" width="800" height="560" alt="" loading="lazy"></picture>
         <span class="porte__nom">Chantiers</span>
         <span class="porte__quoi">Première pierre, bouquet, inauguration</span>
       </a></li>
       <li><a class="porte" href="complements/" style="--rubrique: complements">
-        <span class="porte__photo"><img src="photos/rubrique-complements.webp" srcset="photos/rubrique-complements-m.webp 800w, photos/rubrique-complements.webp 1300w" sizes="(min-width: 44rem) 54vw, 100vw" width="1300" height="910" alt="" loading="lazy"></span>
+        <picture class="porte__photo"><source media="(min-width: 64rem)" srcset="photos/porte-complements.webp" width="680" height="952"><img src="photos/porte-complements-m.webp" width="800" height="560" alt="" loading="lazy"></picture>
         <span class="porte__nom">Compléments</span>
         <span class="porte__quoi">Chauffage, tables, chaises, bancs</span>
       </a></li>
       <li><a class="porte" href="achat/" style="--rubrique: achat">
-        <span class="porte__photo"><img src="photos/rubrique-achat.webp" width="1000" height="700" alt="" loading="lazy"></span>
+        <picture class="porte__photo"><source media="(min-width: 64rem)" srcset="photos/porte-achat.webp" width="500" height="700"><img src="photos/porte-achat-m.webp" width="800" height="560" alt="" loading="lazy"></picture>
         <span class="porte__nom">Achat</span>
         <span class="porte__quoi">Votre tente, avec votre logo</span>
       </a></li>
     </ul>
-    <script>
-    /* Une seule photo à la fois : elle change toute seule, ou suit le nom que l'on survole */
-    (() => {
-      const cadre = document.querySelector('.portes'), portes = [...cadre.querySelectorAll('.porte')];
-      const photo = (n) => portes[n].querySelector('.porte__photo');
-      const calme = matchMedia('(prefers-reduced-motion: reduce)');
-      let vue = 0, avant = -1, passage = null, attente, minuteur, visible = false, survol = false;
-
-      const occupe = () => survol || !!cadre.querySelector(':focus-visible');
-      const ranger = () => {
-        passage?.cancel(); passage = null; avant = -1;
-        portes.forEach((p, n) => photo(n).classList.remove('passe', 'reste'));
-      };
-      function montrer(n, anime = true) {
-        if (n === vue) return;
-        const retour = passage && n === avant; // on revient en arrière en plein passage : il repart dans l'autre sens
-        if (passage && !retour) ranger();
-        const quitte = vue;
-        portes[quitte].classList.remove('vue');
-        portes[n].classList.add('vue');
-        vue = n;
-        if (!anime) { ranger(); return; }
-        photo(quitte).classList.add('reste');
-        avant = quitte;
-        if (retour) { passage.reverse(); return; }
-        photo(n).classList.add('passe', 'reste');
-        passage = photo(n).animate(
-          calme.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ maskPosition: '100% 0' }, { maskPosition: '0 0' }],
-          { duration: calme.matches ? 200 : 1100, easing: 'cubic-bezier(0.45, 0, 0.15, 1)', fill: 'both' });
-        passage.onfinish = ranger;
-      }
-
-      const suivante = async () => {
-        const n = (vue + 1) % portes.length;
-        await photo(n).firstElementChild.decode().catch(() => {});
-        if (visible && !occupe()) montrer(n);
-      };
-      const regler = () => {
-        clearInterval(minuteur);
-        if (visible && !occupe() && !calme.matches) minuteur = setInterval(suivante, 4200);
-      };
-      portes.forEach((p, n) => {
-        p.addEventListener('pointerenter', (e) => { if (e.pointerType === 'touch') return; clearTimeout(attente); attente = setTimeout(() => montrer(n), 70); });
-        p.addEventListener('focus', () => { if (p.matches(':focus-visible')) montrer(n, false); });
-        p.addEventListener('click', () => montrer(n, false)); // la bonne photo s'agrandit vers la page
-      });
-      cadre.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') { survol = true; regler(); } });
-      cadre.addEventListener('pointerleave', () => { clearTimeout(attente); survol = false; regler(); });
-      cadre.addEventListener('focusin', regler);
-      cadre.addEventListener('focusout', () => setTimeout(regler));
-      calme.addEventListener('change', regler);
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; regler(); }, { threshold: 0.4 }).observe(cadre);
-    })();
-    </script>
   </nav>
 
   <section class="tailles" id="tailles" aria-labelledby="tailles-titre">
